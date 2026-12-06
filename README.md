@@ -19,3 +19,9 @@
 網址：https://davycmg.github.io/HTML/tasmania_trip.html
 
 - 手機版行程表（中文），公開版不含訂房訂單編號與 PIN。
+
+## 三國鼎立勢力圖（219 年 漢中稱王）
+網址：https://davycmg.github.io/HTML/sanguo_map_219.html
+
+- 點城池可改歸屬（劉備／曹操／孫權／其他），也可點右側勢力開「畫筆模式」連續塗色。
+- 預設為關羽北伐襄樊時（呂蒙白衣渡江之前）的勢力；變更自動存在這個瀏覽器，可一鍵還原。
