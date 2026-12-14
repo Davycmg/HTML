@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>職場滿福寶｜禱告卡分享</title>
+<meta property="og:title" content="職場滿福寶 禱告卡">
+<meta property="og:description" content="16 張職場禱告卡，點選後一鍵分享到 LINE 好友或群組。">
+<meta property="og:image" content="https://davycmg.github.io/HTML/career_manfubao/03.png">
+<style>
+:root{--ink:#1d1d1f;--red:#E8492F;--line:#06C755;--bg:#F4EFE6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
+header{max-width:640px;margin:0 auto;padding:22px 16px 6px}
+h1{margin:0 0 6px;font-size:28px;font-weight:900}
+h1 span{color:var(--red)}
+.lead{margin:0;font-size:17px;line-height:1.6;color:#444}
+.how{margin:12px 0 0;padding:12px 14px;background:#fff;border-radius:14px;font-size:16px;line-height:1.7}
+.how b{color:var(--red)}
+.warn{display:none;margin:12px 0 0;padding:12px 14px;background:#FFF3C4;border-radius:14px;font-size:16px;line-height:1.6}
+.warn a{color:#0a58ca;font-weight:700}
+main{max-width:640px;margin:0 auto;padding:8px 16px 140px}
+section{margin-top:22px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sec-h h2{margin:0;font-size:21px;font-weight:900}
+.btn{border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-sm{min-height:40px;padding:6px 14px;font-size:15px;background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{position:relative;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);outline:3px solid transparent;transition:outline-color .15s}
+.card.on{outline-color:var(--line)}
+.card img{display:block;width:100%;aspect-ratio:1;background:#eee;cursor:pointer}
+.chk{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.9);border:2px solid #bbb;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#fff}
+.card.on .chk{background:var(--line);border-color:var(--line)}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px}
+.cap .pick{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:38px}
+.cap span{font-size:15px;font-weight:700;line-height:1.3}
+.share1{flex-shrink:0;min-height:38px;padding:4px 12px;font-size:14px;background:var(--line);color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.12);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar-in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .main{flex:1;min-height:54px;font-size:19px;background:var(--line);color:#fff}
+.bar .main:disabled{background:#b9c9bf}
+.bar .ghost{min-height:54px;padding:0 14px;font-size:15px;background:#eee;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;z-index:8}
+.viewer.show{display:flex}
+.viewer img{max-width:100%;max-height:72vh;border-radius:10px}
+.viewer .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.viewer .btn{min-height:48px;padding:0 20px;font-size:17px}
+.viewer p{color:#ddd;margin:0;font-size:15px;text-align:center}
+.footer{margin-top:28px;text-align:center}
+.footer .btn{min-height:48px;padding:0 20px;font-size:16px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>職場 <span>滿福寶</span></h1>
+  <p class="lead">16 張職場禱告卡，點選後一鍵分享到 LINE 好友或群組。</p>
+  <div class="how">
+    ① <b>點圖卡</b>選想分享的（出現綠框打勾，可多選）<br>
+    ② 按下方 <b>綠色「分享到 LINE」</b>，在選單中點 LINE<br>
+    ③ 選好友或群組就送出了！
+  </div>
+  <div class="warn" id="warn">你現在是在 LINE 裡面開啟的，可能無法直接分享圖片。<br>
+    👉 <a id="ext" href="#">點這裡改用手機瀏覽器開啟</a>（或右上角「⋯」→「用預設瀏覽器開啟」）</div>
+</header>
+<main id="list"></main>
+<div class="bar"><div class="bar-in">
+  <button class="btn ghost" id="all" type="button">全選</button>
+  <button class="btn main" id="go" type="button" disabled>分享到 LINE</button>
+</div></div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="圖卡預覽">
+  <img id="vimg" alt="">
+  <p>也可以長按圖片 →「儲存」或「分享」</p>
+  <div class="row">
+    <button class="btn" style="background:var(--line);color:#fff" id="vshare" type="button">分享這張到 LINE</button>
+    <button class="btn" style="background:#fff" id="vclose" type="button">關閉</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const DIR = "career_manfubao";
+const SECTIONS = [{"name": "目錄", "cards": [{"f": "03.png", "t": "目錄"}]}, {"name": "1. 職涯異象", "cards": [{"f": "04.png", "t": "職涯異象"}, {"f": "05.png", "t": "職涯異象禱告"}]}, {"name": "2. 蒙福品格", "cards": [{"f": "06.png", "t": "蒙福品格"}, {"f": "07.png", "t": "蒙福品格禱告"}]}, {"name": "5. 專業能力", "cards": [{"f": "12.png", "t": "專業能力"}, {"f": "13.png", "t": "專業能力禱告"}]}, {"name": "6. 健康生活", "cards": [{"f": "14.png", "t": "健康生活"}, {"f": "15.png", "t": "健康生活禱告"}]}, {"name": "7. 穩健財務", "cards": [{"f": "16.png", "t": "穩健財務"}, {"f": "17.png", "t": "穩健財務禱告"}]}, {"name": "得著滿福寶的四個步驟", "cards": [{"f": "18.png", "t": "步驟 1–2"}, {"f": "19.png", "t": "步驟 3–4"}]}, {"name": "持續得著滿福寶的三個關鍵", "cards": [{"f": "20.png", "t": "信而受洗"}, {"f": "21.png", "t": "與信徒常在一起"}, {"f": "22.png", "t": "持續禱告、等候"}]}];
+const cards = [];
+SECTIONS.forEach(s => s.cards.forEach(c => cards.push(c)));
+const sel = new Set();
+const fileCache = new Map();
+const $ = id => document.getElementById(id);
+
+function urlOf(c){ return DIR + "/" + c.f; }
+function nameOf(c){ return c.f.replace(".png","") + "_" + c.t + ".png"; }
+
+// 先在背景把圖片讀進來，按分享時才不會因為等待下載而被瀏覽器擋掉
+async function getFile(c){
+  if (fileCache.has(c.f)) return fileCache.get(c.f);
+  const p = fetch(urlOf(c)).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(b => new File([b], nameOf(c), {type:"image/png"}))
+    .catch(e => { fileCache.delete(c.f); throw e; });
+  fileCache.set(c.f, p);
+  return p;
+}
+
+// 畫面
+const list = $("list");
+SECTIONS.forEach(s => {
+  const sec = document.createElement("section");
+  const h = document.createElement("div"); h.className = "sec-h";
+  h.innerHTML = `<h2>${s.name}</h2>`;
+  if (s.cards.length > 1) {
+    const b = document.createElement("button");
+    b.className = "btn btn-sm"; b.type = "button";
+    b.textContent = `分享這組（${s.cards.length} 張）`;
+    b.onclick = () => share(s.cards);
+    h.appendChild(b);
+  }
+  sec.appendChild(h);
+  const g = document.createElement("div"); g.className = "grid";
+  s.cards.forEach(c => {
+    const el = document.createElement("div"); el.className = "card";
+    el.innerHTML = `<img loading="lazy" src="${urlOf(c)}" alt="${c.t}">
+      <div class="cap"><div class="pick"><div class="chk" aria-hidden="true">✓</div><span>${c.t}</span></div><button class="btn share1" type="button">分享</button></div>`;
+    const img = el.querySelector("img");
+    img.onclick = () => toggle(c, el);
+    el.querySelector(".pick").onclick = () => toggle(c, el);
+    img.addEventListener("load", () => getFile(c).catch(() => {}), {once:true});
+    el.querySelector(".share1").onclick = () => share([c]);
+    c.el = el;
+    g.appendChild(el);
+  });
+  sec.appendChild(g);
+  list.appendChild(sec);
+});
+const foot = document.createElement("div"); foot.className = "footer";
+foot.innerHTML = `<button class="btn" type="button" id="link">🔗 把這個網頁連結傳到 LINE</button>`;
+list.appendChild(foot);
+$("link").onclick = () => {
+  location.href = "https://line.me/R/share?text=" + encodeURIComponent(document.title + "\n" + location.href.split("?")[0]);
+};
+
+function toggle(c, el){
+  if (sel.has(c)) sel.delete(c); else sel.add(c);
+  el.classList.toggle("on", sel.has(c));
+  refresh();
+}
+function refresh(){
+  const n = sel.size;
+  $("go").disabled = n === 0;
+  $("go").textContent = n ? `分享 ${n} 張到 LINE` : "先點圖卡選擇";
+  $("all").textContent = n === cards.length ? "取消全選" : "全選";
+}
+$("all").onclick = () => {
+  const allOn = sel.size === cards.length;
+  cards.forEach(c => { allOn ? sel.delete(c) : sel.add(c); c.el.classList.toggle("on", !allOn); getFile(c).catch(() => {}); });
+  refresh();
+};
+$("go").onclick = () => share(cards.filter(c => sel.has(c)));
+
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+async function share(list){
+  if (!list.length) return;
+  let files;
+  try { files = await Promise.all(list.map(getFile)); }
+  catch(e){ toast("圖片下載失敗，請檢查網路後再試一次"); return; }
+  if (navigator.canShare && navigator.canShare({files})) {
+    try { await navigator.share({files}); }
+    catch(e){
+      if (e.name === "AbortError") return;
+      if (list.length > 1) { toast("一次太多張了，請少選幾張再試"); return; }
+      openViewer(list[0]);
+    }
+    return;
+  }
+  // 電腦或不支援直接分享：單張就打開預覽讓使用者長按/右鍵，多張就下載
+  if (list.length === 1) { openViewer(list[0]); return; }
+  files.forEach((f, i) => setTimeout(() => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }, i * 300));
+  toast("這個瀏覽器不能直接分享，已幫你下載圖片，請到 LINE 裡選圖傳送");
+}
+
+let current = null;
+function openViewer(c){
+  current = c;
+  $("vimg").src = urlOf(c); $("vimg").alt = c.t;
+  $("viewer").classList.add("show");
+}
+$("vclose").onclick = () => $("viewer").classList.remove("show");
+$("viewer").onclick = e => { if (e.target.id === "viewer") $("viewer").classList.remove("show"); };
+$("vshare").onclick = async () => {
+  const f = await getFile(current);
+  if (navigator.canShare && navigator.canShare({files:[f]})) {
+    try { await navigator.share({files:[f]}); } catch(e){}
+  } else {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click();
+    toast("已下載圖片，請到 LINE 裡選圖傳送");
+  }
+};
+
+// 在 LINE 內建瀏覽器裡提示改用外部瀏覽器
+if (/\bLine\//i.test(navigator.userAgent)) {
+  $("warn").style.display = "block";
+  const u = new URL(location.href); u.searchParams.set("openExternalBrowser", "1");
+  $("ext").href = u.toString();
+}
+refresh();
+</script>
+</body>
+</html>
