@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>職場滿福寶｜禱告卡分享</title>
 <meta property="og:title" content="職場滿福寶 禱告卡">
-<meta property="og:description" content="16 張職場禱告卡，點選後一鍵分享到 LINE 好友或群組。">
+<meta property="og:description" content="20 張職場禱告卡，點選後一鍵分享到 LINE 好友或群組。">
 <meta property="og:image" content="https://davycmg.github.io/HTML/career_manfubao/03.png">
 <style>
 :root{--ink:#1d1d1f;--red:#E8492F;--line:#06C755;--bg:#F4EFE6}
@@ -56,7 +56,7 @@ section{margin-top:22px}
 <body>
 <header>
   <h1>職場 <span>滿福寶</span></h1>
-  <p class="lead">16 張職場禱告卡，點選後一鍵分享到 LINE 好友或群組。</p>
+  <p class="lead">20 張職場禱告卡，點選後一鍵分享到 LINE 好友或群組。</p>
   <div class="how">
     ① <b>點圖卡</b>選想分享的（出現綠框打勾，可多選）<br>
     ② 按下方 <b>綠色「分享到 LINE」</b>，在選單中點 LINE<br>
@@ -81,7 +81,7 @@ section{margin-top:22px}
 <div class="toast" id="toast"></div>
 <script>
 const DIR = "career_manfubao";
-const SECTIONS = [{"name": "目錄", "cards": [{"f": "03.png", "t": "目錄"}]}, {"name": "1. 職涯異象", "cards": [{"f": "04.png", "t": "職涯異象"}, {"f": "05.png", "t": "職涯異象禱告"}]}, {"name": "2. 蒙福品格", "cards": [{"f": "06.png", "t": "蒙福品格"}, {"f": "07.png", "t": "蒙福品格禱告"}]}, {"name": "5. 專業能力", "cards": [{"f": "12.png", "t": "專業能力"}, {"f": "13.png", "t": "專業能力禱告"}]}, {"name": "6. 健康生活", "cards": [{"f": "14.png", "t": "健康生活"}, {"f": "15.png", "t": "健康生活禱告"}]}, {"name": "7. 穩健財務", "cards": [{"f": "16.png", "t": "穩健財務"}, {"f": "17.png", "t": "穩健財務禱告"}]}, {"name": "得著滿福寶的四個步驟", "cards": [{"f": "18.png", "t": "步驟 1–2"}, {"f": "19.png", "t": "步驟 3–4"}]}, {"name": "持續得著滿福寶的三個關鍵", "cards": [{"f": "20.png", "t": "信而受洗"}, {"f": "21.png", "t": "與信徒常在一起"}, {"f": "22.png", "t": "持續禱告、等候"}]}];
+const SECTIONS = [{"name": "目錄", "cards": [{"f": "03.png", "t": "目錄"}]}, {"name": "1. 職涯異象", "cards": [{"f": "04.png", "t": "職涯異象"}, {"f": "05.png", "t": "職涯異象禱告"}]}, {"name": "2. 蒙福品格", "cards": [{"f": "06.png", "t": "蒙福品格"}, {"f": "07.png", "t": "蒙福品格禱告"}]}, {"name": "3. 幸福家庭", "cards": [{"f": "08.png", "t": "幸福家庭"}, {"f": "09.png", "t": "幸福家庭禱告"}]}, {"name": "4. 和樂團隊", "cards": [{"f": "10.png", "t": "和樂團隊"}, {"f": "11.png", "t": "和樂團隊禱告"}]}, {"name": "5. 專業能力", "cards": [{"f": "12.png", "t": "專業能力"}, {"f": "13.png", "t": "專業能力禱告"}]}, {"name": "6. 健康生活", "cards": [{"f": "14.png", "t": "健康生活"}, {"f": "15.png", "t": "健康生活禱告"}]}, {"name": "7. 穩健財務", "cards": [{"f": "16.png", "t": "穩健財務"}, {"f": "17.png", "t": "穩健財務禱告"}]}, {"name": "得著滿福寶的四個步驟", "cards": [{"f": "18.png", "t": "步驟 1–2"}, {"f": "19.png", "t": "步驟 3–4"}]}, {"name": "持續得著滿福寶的三個關鍵", "cards": [{"f": "20.png", "t": "信而受洗"}, {"f": "21.png", "t": "與信徒常在一起"}, {"f": "22.png", "t": "持續禱告、等候"}]}];
 const cards = [];
 SECTIONS.forEach(s => s.cards.forEach(c => cards.push(c)));
 const sel = new Set();

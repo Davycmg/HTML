@@ -28,7 +28,7 @@
 
 ## 滿福寶禱告卡（分享到 LINE）
 - 滿福寶 七重祝福：https://davycmg.github.io/HTML/manfubao_cards.html （15 張，圖檔在 `manfubao/`）
-- 職場滿福寶：https://davycmg.github.io/HTML/career_manfubao_cards.html （16 張，圖檔在 `career_manfubao/`）
+- 職場滿福寶：https://davycmg.github.io/HTML/career_manfubao_cards.html （20 張，圖檔在 `career_manfubao/`）
 - 用手機點圖卡選擇（可多選），按「分享到 LINE」→ 在分享選單點 LINE → 選好友或群組。
 - 每組主題旁有「分享這組」，每張卡也有單張「分享」。
 - 在 LINE 內建瀏覽器打開時會提示改用手機瀏覽器（LINE 內建瀏覽器常無法直接分享圖片）。
