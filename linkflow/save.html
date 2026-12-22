@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>儲存連結</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form class="save" id="form">
+<div class="head"><h2 id="head">儲存連結</h2><button type="button" class="plain" id="lib">開啟連結庫</button></div>
+<label>標題<input id="t"></label>
+<label>網址<input id="url" inputmode="url"></label>
+<label>Tag<input id="tagq" placeholder="找 tag，或輸入新的 tag 按 Enter" autocomplete="off" enterkeyhint="done"></label>
+<div class="tags" id="tags"></div>
+<div id="flowBox" hidden><div class="meta">同時加到流程最後一步</div><div class="tags" id="flows"></div></div>
+<p class="err" id="err" role="alert"></p>
+<button class="go big" id="ok">儲存</button>
+</form>
+<script src="core.js"></script>
+<script src="save.js"></script>
+</body>
+</html>
