@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>期末考拼字衝刺</title>
+<style>
+:root{--bg:#0f2a4a;--ink:#1f2937;--ok:#16a34a;--bad:#dc2626;--blue:#2563eb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(#0f2a4a,#1e4d7a);color:#fff;user-select:none}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+h1{text-align:center;font-size:1.5rem;margin:8px 0 2px}
+.sub{text-align:center;color:#9fc3e8;margin-bottom:14px;font-size:.92rem}
+.card{background:#fff;color:var(--ink);border-radius:20px;padding:16px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:1.05rem}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid #cbd5e1;background:#fff;border-radius:999px;padding:8px 16px;font-size:1rem;cursor:pointer}
+.chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.big{display:block;width:100%;padding:16px;border:none;border-radius:16px;font-size:1.3rem;font-weight:800;color:#fff;cursor:pointer;margin-bottom:10px;background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.big.blue{background:linear-gradient(135deg,#3b82f6,#8b5cf6)}
+.big.green{background:linear-gradient(135deg,#10b981,#059669)}
+.bigword{font-size:2.8rem;font-weight:800;letter-spacing:.08em;margin:8px 0 4px;color:#1d4ed8;word-break:break-word}
+.bigword .cap{color:#dc2626}
+.legend{font-size:.8rem;letter-spacing:0;color:#dc2626;font-weight:600}
+.mtag{display:inline-block;font-size:.8rem;padding:2px 8px;border-radius:99px;background:#e2e8f0}
+.btn{border:none;border-radius:12px;padding:9px 14px;font-size:1rem;cursor:pointer;background:#e2e8f0;color:var(--ink)}
+.btn.end{background:#ef4444;color:#fff}
+.hide{display:none!important}
+/* HUD */
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:6px}
+.top .sp{flex:1}
+.pill:empty{display:none}
+.pill{background:rgba(0,0,0,.35);padding:5px 12px;border-radius:12px}
+#clock{font-size:1.25rem;color:#fde047;font-variant-numeric:tabular-nums}
+#clock.low{color:#fca5a5;animation:blink .6s infinite alternate}
+@keyframes blink{to{opacity:.5}}
+.bar{height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.bar>i{display:block;height:100%;width:0;background:#38bdf8}
+#wbar>i{background:#22c55e;width:100%}
+/* 題目 */
+.q{text-align:center;color:var(--ink);padding:6px 0 2px}
+.qe{font-size:4rem;line-height:1.1}
+.qz{font-size:2rem;font-weight:800;margin:4px 0}
+.qu{display:inline-block;font-size:.75rem;color:#fff;border-radius:99px;padding:2px 10px;background:#3b82f6}
+.qu.u2{background:#10b981}
+.qt{display:inline-block;font-size:.75rem;border-radius:99px;padding:1px 9px;margin-left:4px;border:2px solid #7c3aed;color:#7c3aed;font-weight:700;background:#fff}
+.qu.u0{background:#f59e0b}.qu.u3,.qu.u6{background:#8b5cf6}.qu.u4{background:#ef4444}.qu.u5{background:#ec4899}.qu.u7{background:#ca8a04}.qu.u8{background:#0891b2}.qu.u9{background:#64748b}
+#slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px;min-height:52px}
+.slot{width:38px;height:48px;border:3px solid #94a3b8;border-radius:10px;background:#f1f5f9;font-size:1.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;color:#0f172a;text-transform:none}
+.slot.f{background:#bfdbfe;border-color:#3b82f6}
+.slot.cur{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.4)}
+.slot.hint{background:#fef08a;border-color:#eab308}
+.slot.good{background:#86efac;border-color:#16a34a}
+.slot.wrong{background:#fecaca;border-color:#dc2626}
+.slot.rev{background:#fde68a;border-color:#f59e0b}
+.gap{width:16px}
+.ap{font-size:1.8rem;font-weight:800;align-self:center;color:#0f172a}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pop{animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.12)}}
+#fb{text-align:center;font-weight:800;min-height:28px;margin:4px 0}
+#fb.ok{color:var(--ok)}#fb.bad{color:var(--bad)}
+#tiles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.tile{width:50px;height:54px;border:none;border-radius:12px;background:#fde68a;font-size:1.6rem;font-weight:800;color:#0f172a;box-shadow:0 4px 0 rgba(0,0,0,.25);cursor:pointer}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.tile.used{opacity:.25;pointer-events:none}
+.tile.bad{background:#fecaca}
+#typeIn,#sTypeIn{position:absolute;opacity:0;pointer-events:none;left:-9999px}
+.row{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.tiny{font-size:.8rem;color:#64748b;text-align:center;margin-top:6px}
+/* 結果 */
+.res{color:var(--ink);text-align:center}
+.res .stars{font-size:2.6rem}
+.res .big2{font-size:2.8rem;font-weight:800;color:var(--blue)}
+.res table{width:100%;border-collapse:collapse;text-align:left;margin-top:6px}
+.res td{padding:5px 8px;border-bottom:1px solid #e2e8f0}
+.mode-desc{font-size:.85rem;color:#64748b;margin-top:6px}
+.nin{width:100%;padding:10px 12px;font-size:1.1rem;border:2px solid #cbd5e1;border-radius:12px;color:var(--ink)}
+.hl details{border-bottom:1px solid #e2e8f0;padding:6px 0}
+.hl summary{cursor:pointer;font-size:.92rem;line-height:1.5}
+.hl table{font-size:.88rem;margin-top:6px}
+.hl .row{justify-content:flex-start;margin-top:8px}
+.ok-t{color:var(--ok);font-weight:700}
+.flagon{background:#fee2e2!important;color:#b91c1c!important;font-weight:700}
+.kids{display:flex;gap:10px;margin:0 0 12px}
+.kid{flex:1;border:3px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:10px;font-size:1.15rem;font-weight:800;cursor:pointer}
+.kid.sel{background:#fff;color:#1d4ed8;border-color:#fde047}
+.cd{font-size:1.05rem;margin-bottom:6px}.cd b{font-size:1.6rem;color:#dc2626}
+.pbar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:4px 0 2px}.pbar>i{display:block;height:100%;background:#22c55e}
+.day{border:2px solid #e2e8f0;border-radius:14px;margin:6px 0;padding:0 10px}
+.day summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 0;cursor:pointer;list-style:none}
+.day summary::-webkit-details-marker{display:none}
+.day .dd{font-weight:800;min-width:6.2em}
+.day .rd{font-size:.75rem;color:#fff;border-radius:99px;padding:1px 8px;background:#0ea5e9}.day .rd.r2{background:#8b5cf6}.day .rd.ex{background:#dc2626}
+.day .st{font-size:.85rem;color:#64748b;flex:1 1 5em;min-width:0}
+.day .go{padding:6px 12px;font-size:.92rem;background:#2563eb;color:#fff;margin-left:auto}
+.day.done{background:#f0fdf4;border-color:#86efac}.day.done .st{color:#15803d;font-weight:700}
+.day.today{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.day.late .st{color:#c2410c;font-weight:700}
+.day.exam{background:#fef2f2;border-color:#fca5a5}
+.dw{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 8px}
+.dw span{font-size:.85rem;background:#f1f5f9;border-radius:8px;padding:2px 7px}
+.dw span.h{background:#fee2e2;color:#b91c1c;font-weight:700}
+.dw span.v{box-shadow:inset 0 0 0 2px #c4b5fd}.bad-t{color:var(--bad);font-weight:700}
+#saveNote{font-size:.85rem;color:#64748b;margin:6px 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 選單 -->
+<div id="menu">
+  <h1>✏️ 期末考拼字衝刺</h1>
+  <div class="sub" id="subT"></div>
+  <div class="kids" id="kidOpts"></div>
+  <div class="card" id="planCard"><h2>📅 期末考計畫（1/7、1/8 厚德期末考）</h2>
+    <div id="planHead"></div>
+    <div class="mode-desc">1/6 以前把全部單字考兩輪：第 1 輪 12/23～12/30，第 2 輪 12/31～1/6。每天按自己日期的「開始」，點日期可以看當天的單字（🚩紅色是不熟字、紫框是 Vocabulary）。</div>
+    <div id="planList"></div>
+  </div>
+  <div class="card" id="hardCard"><h2>🚩 不熟字</h2>
+    <div id="hardSum" style="font-weight:700"></div>
+    <div class="opts" style="margin-top:8px"><button class="btn" id="hardTest">📝 測驗不熟字</button><button class="btn" id="hardStudy">📖 學習不熟字</button><button class="btn" id="hardList">📋 看不熟字清單</button></div>
+    <div class="mode-desc">拼錯、跳過或用了提示，會自動標成不熟字；之後在測驗裡<b>連續 2 次一次就拼對</b>才會取消（學習模式和考完馬上的複習不算）。考試中或單字表裡按 🏳／🚩 也可以自己標記或取消。</div>
+  </div>
+  <h2 style="margin:16px 4px 8px;font-size:1.05rem">🎯 自由練習</h2>
+  <div class="card"><h2>範圍</h2><div class="opts" id="unitOpts"></div>
+    <div class="mode-desc">共 <b id="cnt"></b> 個單字，每個都會考到，不限時間，慢慢拼</div>
+    <div class="mode-desc" id="masterySum"></div></div>
+  <div class="card"><h2>學習順序</h2><div class="opts" id="studyOpts"></div>
+    <div class="mode-desc" id="studyNote"></div></div>
+  <div class="card"><h2>作答方式</h2><div class="opts" id="modeOpts"></div>
+    <div class="mode-desc" id="modeDesc"></div></div>
+  <div class="card"><h2>姓名（會寫在成績單上）</h2>
+    <input id="nameIn" class="nin" placeholder="輸入名字（可不填）" maxlength="20" autocomplete="off"></div>
+  <button class="big green" id="studyBtn">📖 學習模式（先學再考）</button>
+  <button class="big" id="startBtn">🚀 開始測驗</button>
+  <button class="big blue" id="vocabBtn">📚 單字表與熟練度</button>
+  <button class="big blue" id="histBtn">📜 歷史紀錄</button>
+  <div class="card" id="syncCard"><h2>🔄 換裝置／備份進度</h2>
+    <div class="mode-desc" id="cloudNote"></div>
+    <div class="opts" style="margin-top:8px">
+      <button class="btn" id="syCopy">📋 複製進度代碼</button>
+      <button class="btn" id="syFile">💾 下載進度檔</button>
+    </div>
+    <div class="mode-desc" style="margin-top:10px">在新裝置貼上代碼，或選擇進度檔，就會<b>合併</b>進來（不會蓋掉新裝置上已有的紀錄）：</div>
+    <textarea id="syText" class="nin" rows="3" placeholder="在這裡貼上進度代碼" style="font-size:.9rem;user-select:text"></textarea>
+    <div class="opts" style="margin-top:8px">
+      <button class="btn" id="syPaste">⬇ 匯入代碼</button>
+      <button class="btn" id="syPick">📂 選擇進度檔</button>
+      <input type="file" id="syFileIn" accept=".json,.txt,application/json,text/plain" class="hide">
+    </div>
+    <div class="mode-desc" id="syMsg" style="margin-top:8px;font-weight:700"></div>
+  </div>
+  <div class="card" style="font-size:.93rem;line-height:1.7">
+    <b>規則</b><br>
+    ① 看中文和圖案，拼出英文單字。會自動唸一次，可再按 🔊 重聽。<br>
+    ② <b>不限時間</b>，想多久都可以；上方只會幫你計時，看自己花了多久。<br>
+    ③ 連續答對有 <b>🔥 連擊</b> 加分。<br>
+    ④ 💡 提示<b>整場只有 1 次</b>，會補一個字母（扣 5 分、連擊中斷），想清楚再用。<br>
+    ⑤ 全部考完後，會自動再考一次拼錯的單字。<br>
+    ⑥ <b>注意大小寫</b>：<span id="rule6"></span><br>
+    ⑨ <b>🏷️ Vocabulary</b> 是課本「Vocabulary」框裡的單字，在各單元裡都有紫色標籤，範圍選「Vocabulary」可以只考這些。<br>
+    ⑩ <b>🚩 不熟字</b>：考錯會自動標記，連續拼對 2 次才取消；可以用「測驗不熟字」集中練習。<br>
+    ⑦ 成績會<b>自動存</b>在這個裝置；要換裝置，用上方「換裝置／備份進度」。也可以<b>下載成績單</b>（Excel 可開）。<br>
+    ⑧ <b>📖 學習模式</b>：每個單字走三步 —— ①看＋聽 ②看著抄 ③蓋起來默寫。不熟的單字會排在前面，考試和學習的結果都會更新「熟練度」。
+  </div>
+  <div style="text-align:center"><button class="btn muteBtn">🔊 音效開</button></div>
+</div>
+
+<!-- 遊戲 -->
+<div id="game" class="hide">
+  <div class="top">
+    <span class="pill" id="clock">⏱ 0:00</span>
+    <span class="pill" id="prog"></span>
+    <span class="pill" id="score">⭐ 0</span>
+    <span class="pill" id="combo"></span>
+    <span class="sp"></span>
+    <button class="btn muteBtn">🔊</button>
+    <button class="btn end" id="endBtn">結束</button>
+  </div>
+  <div class="bar" id="gbar"><i></i></div>
+  <div class="card">
+    <div class="q">
+      <span class="qu" id="qu"></span><span class="qt hide" id="qt">Vocabulary</span>
+      <div class="qe" id="qe"></div>
+      <div class="qz" id="qz"></div>
+      <button class="btn" id="hearBtn">🔊 聽發音</button>
+    </div>
+    <div id="slots"></div>
+    <div id="fb"></div>
+    <div id="tiles"></div>
+    <input id="typeIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">
+    <div class="row">
+      <button class="btn" id="hintBtn">💡 提示（剩 1 次）</button>
+      <button class="btn" id="backBtn">⌫ 退格</button>
+      <button class="btn" id="skipBtn">⏭ 不會，跳過</button>
+      <button class="btn" id="flagBtn">🏳 標記不熟</button>
+    </div>
+    <div class="tiny" id="tip"></div>
+  </div>
+</div>
+
+<!-- 學習 -->
+<div id="study" class="hide">
+  <div class="top">
+    <span class="pill" id="sProg"></span>
+    <span class="pill" id="sStep"></span>
+    <span class="sp"></span>
+    <button class="btn muteBtn">🔊</button>
+    <button class="btn end" id="sEnd">結束學習</button>
+  </div>
+  <div class="bar"><i id="sBar" style="background:#34d399"></i></div>
+  <div class="card" id="sCard">
+    <div class="q">
+      <span class="qu" id="sU"></span><span class="qt hide" id="sT">Vocabulary</span>
+      <div class="qe" id="sE"></div>
+      <div class="qz" id="sZ"></div>
+      <div class="bigword" id="sWord"></div>
+      <div class="row" style="margin-top:4px"><button class="btn" id="sHear">🔊 聽</button><button class="btn" id="sSlow">🐢 慢慢聽</button></div>
+    </div>
+    <div id="sSlots"></div>
+    <div id="sFb"></div>
+    <div id="sTiles"></div>
+    <input id="sTypeIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="row" id="sRow1"><button class="big" id="sNext" style="margin:6px 0 0">➜ 我記住了，跟著拼</button></div>
+    <div class="row">
+      <button class="btn" id="sSkip">⏩ 我會了，直接默寫</button>
+      <button class="btn" id="sLook">↩ 回去看單字</button>
+      <button class="btn" id="sPeek">👀 偷看一下</button>
+      <button class="btn" id="sBackBtn">⌫ 退格</button>
+    </div>
+    <div class="tiny" id="sTip"></div>
+  </div>
+  <div class="card res hide" id="sSum">
+    <div class="stars" id="sStars"></div>
+    <div class="big2" id="sBig"></div>
+    <div id="sStats" style="margin:8px 0;line-height:1.8"></div>
+    <div id="sList"></div>
+    <button class="big green" id="sAgain" style="margin-top:14px">📖 再學一次不熟的</button>
+    <button class="big" id="sToTest">📝 去測驗</button>
+    <button class="btn" id="sHome">回選單</button>
+  </div>
+</div>
+
+<!-- 單字表 -->
+<div id="vocab" class="hide">
+  <h1 id="vTitle">📚 單字表</h1>
+  <div class="card hl">
+    <div class="row" style="margin:0 0 8px;justify-content:flex-start"><button class="btn" id="vStudy">📖 開始學習</button><button class="btn" id="vReset">♻ 重設熟練度</button><button class="btn" id="vBack">← 返回</button></div>
+    <div id="vSum" class="tiny" style="text-align:left;margin-bottom:6px"></div>
+    <table id="vTable"></table>
+  </div>
+</div>
+
+<!-- 歷史紀錄 -->
+<div id="hist" class="hide">
+  <h1>📜 歷史紀錄</h1>
+  <div class="card hl">
+    <div class="row" style="margin:0 0 6px"><button class="btn" id="hAll">💾 全部下載</button><button class="btn" id="hClear">🗑 清空</button><button class="btn" id="hBack">← 返回</button></div>
+    <div id="hList"></div>
+  </div>
+</div>
+
+<!-- 結果 -->
+<div id="result" class="hide">
+  <div class="card res">
+    <div class="stars" id="rStars"></div>
+    <div class="big2" id="rScore"></div>
+    <div id="rStats" style="margin:8px 0;line-height:1.8"></div>
+    <div id="rMiss"></div>
+    <div id="saveNote"></div>
+    <button class="big blue" id="dlBtn">💾 下載成績單（CSV）</button>
+    <div class="row" style="margin:0 0 12px"><button class="btn" id="copyBtn">📋 複製成績文字</button></div>
+    <button class="big green" id="studyMissBtn">📖 去學習拼錯的單字</button>
+    <button class="big" id="againBtn" style="margin-top:6px">🔁 再挑戰一次</button>
+    <button class="big blue" id="missBtn">📝 只練拼錯的單字</button>
+    <button class="btn" id="homeBtn">回選單</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+/* ===== 單字資料 ===== */
+const KIDS={
+ sis:{name:"姊姊",icon:"👧",pfx:"vq_spell",sub:"Wonder World 開學複習～Review 1",
+   chips:[["0123","全部"],["0","開學複習"],["1","Unit 1"],["2","Unit 2"],["12","Unit 1 + 2"],["3","Review 1"],["V","🏷️ Vocabulary"]],
+   rule6:"國家、星期、語言名稱要大寫（Japan、Tuesday、English），the UK／the USA 的 UK、USA 全大寫，I'd like 的 I 也要大寫。",
+   words:[
+ [0, "black", "黑色", "⬛"],
+ [0, "block", "積木", "🧱"],
+ [0, "plane", "飛機", "✈️"],
+ [0, "plant", "植物", "🪴"],
+ [0, "glad", "高興的", "😊"],
+ [0, "glass", "玻璃杯", "🥛"],
+ [0, "clay", "黏土", "🎨"],
+ [0, "clean", "清潔", "🧽"],
+ [0, "bread", "麵包", "🍞"],
+ [0, "brown", "棕色", "🟫"],
+ [0, "prince", "王子", "🤴"],
+ [0, "prize", "獎品", "🏅"],
+ [0, "grapes", "葡萄", "🍇"],
+ [0, "grass", "草", "🌱"],
+ [0, "crab", "螃蟹", "🦀"],
+ [0, "crush", "壓碎", "👊"],
+ [0, "spoon", "湯匙", "🥄"],
+ [0, "spy", "間諜", "🕵️"],
+ [0, "star", "星星", "⭐"],
+ [0, "storm", "暴風雨", "⛈️"],
+ [0, "ski", "滑雪", "⛷️"],
+ [0, "sky", "天空", "🌌"],
+ [0, "clothes", "衣服", "👕"],
+ [0, "dress", "洋裝", "👗"],
+ [0, "sweater", "毛衣", "🧶"],
+ [0, "T-shirt", "短袖上衣", "👕"],
+ [0, "pants", "長褲", "👖"],
+ [0, "shorts", "短褲", "🩳"],
+ [0, "sneakers", "運動鞋", "👟"],
+ [0, "socks", "襪子", "🧦"],
+ [0, "dollars", "元", "💵"],
+ [0, "thirty", "三十", "🔢"],
+ [0, "objects", "物品", "📘"],
+ [0, "jacket", "夾克", "🧥"],
+ [0, "key", "鑰匙", "🔑"],
+ [0, "umbrella", "雨傘", "☂️"],
+ [0, "smartphone", "智慧型手機", "📱"],
+ [0, "water bottle", "水壺", "🧴"],
+ [0, "watch", "手錶", "⌚"],
+ [0, "glasses", "眼鏡", "👓"],
+ [0, "lost and found", "失物招領", "📦"],
+ [0, "classroom", "教室", "🏫"],
+ [0, "rules", "規則", "📜"],
+ [0, "best", "最好", "📘"],
+ [0, "help", "幫助", "🤝"],
+ [0, "keep", "保持", "📘"],
+ [0, "raise", "舉起", "📘"],
+ [0, "hand", "手", "✋"],
+ [0, "speak", "說話", "🗣️"],
+ [0, "favorite", "最喜歡的", "❤️"],
+ [0, "subject", "科目", "📘"],
+ [0, "English", "英文", "🔤"],
+ [0, "numbers", "數字", "🔢"],
+ [0, "math", "數學", "➗"],
+ [0, "cooking", "烹飪", "🍳"],
+ [0, "hamburgers", "漢堡", "🍔"],
+ [0, "milk tea", "奶茶", "🧋"],
+ [0, "drawing", "畫畫", "🖍️"],
+ [0, "art", "美術", "🎨"],
+ [1, "Australia", "澳大利亞", "🦘", "V"],
+ [1, "Canada", "加拿大", "🍁", "V"],
+ [1, "France", "法國", "🗼", "V"],
+ [1, "India", "印度", "🕌", "V"],
+ [1, "Japan", "日本", "🗻", "V"],
+ [1, "Taiwan", "臺灣", "🧋", "V"],
+ [1, "the UK", "英國", "💂", "V"],
+ [1, "the USA", "美國", "🗽", "V"],
+ [1, "the ROC", "中華民國", "🇹🇼"],
+ [1, "clerk", "店員", "🧑‍💼"],
+ [1, "perm", "燙髮", "💇"],
+ [1, "girl", "女孩", "👧"],
+ [1, "skirt", "裙子", "👗"],
+ [1, "nurse", "護理師", "👩‍⚕️"],
+ [1, "purse", "皮包", "👛"],
+ [1, "mammal", "哺乳動物", "🐋"],
+ [1, "cyclist", "自行車選手", "🚴"],
+ [1, "whale", "鯨魚", "🐋"],
+ [1, "watching", "觀看", "👀"],
+ [1, "welcome", "歡迎", "👋"],
+ [1, "everyone", "大家", "👨‍👩‍👧‍👦"],
+ [1, "wait", "等待", "⏳"],
+ [1, "name", "名字", "🏷️"],
+ [1, "nice", "好的", "👍"],
+ [1, "meet", "見面", "🤝"],
+ [1, "first", "第一", "🥇"],
+ [1, "time", "次;時間", "⏰"],
+ [1, "big", "大的", "🐘"],
+ [1, "fish", "魚", "🐟"],
+ [1, "amazing", "令人驚奇的", "🤩"],
+ [1, "lucky", "幸運的", "🍀"],
+ [1, "countries", "國家", "🗺️"],
+ [1, "guess", "猜", "🤔"],
+ [1, "boy", "男孩", "👦"],
+ [1, "right", "對的", "✅"],
+ [1, "friends", "朋友", "🧑‍🤝‍🧑"],
+ [1, "world", "世界", "🌍"],
+ [1, "books", "書", "📚"],
+ [1, "write", "寫", "✍️"],
+ [1, "read", "讀", "📖"],
+ [1, "biking", "騎腳踏車", "🚴"],
+ [1, "every", "每一個", "🔁"],
+ [1, "day", "天", "📅"],
+ [1, "want", "想要", "🙏"],
+ [1, "details", "細節", "🔍"],
+ [1, "purple", "紫色", "🟪"],
+ [1, "shirt", "襯衫", "👔"],
+ [1, "perfect", "完美的", "💯"],
+ [1, "fist", "拳頭", "✊"],
+ [1, "blue", "藍色", "🟦"],
+ [1, "blur", "模糊", "🌫️"],
+ [1, "her", "她的", "👩"],
+ [1, "he", "他", "👨"],
+ [1, "bun", "小圓麵包", "🥯"],
+ [1, "burn", "燃燒", "🔥"],
+ [2, "cold", "感冒", "🤧", "V"],
+ [2, "cough", "咳嗽", "😷", "V"],
+ [2, "fever", "發燒", "🤒", "V"],
+ [2, "headache", "頭痛", "🤕", "V"],
+ [2, "stomachache", "胃痛", "😣", "V"],
+ [2, "toothache", "牙痛", "🦷", "V"],
+ [2, "runny nose", "流鼻水", "👃", "V"],
+ [2, "sore throat", "喉嚨痛", "😖", "V"],
+ [2, "wrong", "錯誤的；不對勁的", "❓", "V"],
+ [2, "head", "頭", "🙆"],
+ [2, "tooth", "牙齒", "🦷"],
+ [2, "nose", "鼻子", "👃"],
+ [2, "throat", "喉嚨", "🗣️"],
+ [2, "stomach", "胃；肚子", "🫃"],
+ [2, "car", "汽車", "🚗"],
+ [2, "farm", "農場", "🚜"],
+ [2, "party", "派對", "🎉"],
+ [2, "corn", "玉米", "🌽"],
+ [2, "horse", "馬", "🐴"],
+ [2, "pork", "豬肉", "🥓"],
+ [2, "stay", "保持", "🧘"],
+ [2, "take", "服用（藥品）", "💊"],
+ [2, "symptom", "症狀", "🌡️"],
+ [2, "I'd like", "我想要", "🙋"],
+ [2, "dinner", "晚餐", "🍽️"],
+ [2, "ready", "準備好的", "✅"],
+ [2, "feel", "感覺", "💭"],
+ [2, "well", "好;健康", "💪"],
+ [2, "hungry", "餓的", "😋"],
+ [2, "healthy", "健康的", "🥗"],
+ [2, "ask", "問", "🙋"],
+ [2, "doctor", "醫生", "🧑‍⚕️"],
+ [2, "talk", "談論", "💬"],
+ [2, "Tuesday", "星期二", "📅"],
+ [2, "listening", "聆聽", "👂"],
+ [2, "who", "誰", "❓"],
+ [2, "what", "什麼", "❓"],
+ [2, "usually", "通常", "🔁"],
+ [2, "home", "家", "🏠"],
+ [2, "medicine", "藥", "💊"],
+ [2, "thank you", "謝謝", "🙏"],
+ [2, "would", "會;想要", "🙋"],
+ [2, "park", "公園", "🏞️"],
+ [2, "card", "卡片", "🃏"],
+ [2, "cord", "繩子", "🪢"],
+ [2, "born", "出生", "👶"],
+ [2, "barn", "穀倉", "🛖"],
+ [2, "form", "表格", "📝"],
+ [3, "hospital", "醫院", "🏥"],
+ [3, "country", "國家", "🗺️"],
+ [3, "symptoms", "症狀", "🌡️"],
+ [3, "better", "比較好", "👍"],
+ [3, "chicken soup", "雞湯", "🍲"],
+ [3, "honey", "蜂蜜", "🍯"],
+ [3, "lemon", "檸檬", "🍋"],
+ [3, "tea", "茶", "🍵"],
+ [3, "rest", "休息", "🛌"]]},
+ bro:{name:"哥哥",icon:"👦",pfx:"vq_spell2",sub:"開學複習 + Unit 1 How's the Weather? + Unit 2 Are You Thirsty? + Review 1",
+   chips:[["0123","全部"],["0","開學複習"],["1","Unit 1"],["2","Unit 2"],["3","Review 1"],["V","🏷️ Vocabulary"]],
+   rule6:"只有 OK 要全部大寫，其他單字都是小寫。",
+   words:[
+ [0, "cat", "貓", "🐱"],
+ [0, "dog", "狗", "🐶"],
+ [0, "bird", "鳥", "🐦"],
+ [0, "fish", "魚", "🐟"],
+ [0, "animals", "動物", "🐾"],
+ [0, "big", "大的", "🐘"],
+ [0, "small", "小的", "🐭"],
+ [0, "size", "大小", "📏"],
+ [0, "write", "寫", "✍️"],
+ [0, "dance", "跳舞", "💃"],
+ [0, "draw", "畫畫", "🎨"],
+ [0, "swim", "游泳", "🏊"],
+ [0, "jump", "跳", "🦘"],
+ [0, "sing", "唱歌", "🎤"],
+ [0, "read", "閱讀", "📖"],
+ [0, "abilities", "能力", "💪"],
+ [0, "high", "高高地", "⬆️"],
+ [0, "hamburger", "漢堡", "🍔"],
+ [0, "hot dog", "熱狗", "🌭"],
+ [0, "cake", "蛋糕", "🍰"],
+ [0, "juice", "果汁", "🧃"],
+ [0, "ice cream", "冰淇淋", "🍦"],
+ [0, "orange", "柳橙", "🍊"],
+ [0, "name", "名字", "🏷️"],
+ [0, "helpful", "樂於助人的", "🤝"],
+ [0, "look", "看", "👀"],
+ [0, "say", "說", "🗣️"],
+ [0, "cover", "蓋住", "🙈"],
+ [0, "check", "檢查", "✅"],
+ [0, "step", "步驟", "👣"],
+ [0, "driver", "司機", "🚗"],
+ [0, "repeat", "重複", "🔁"],
+ [0, "play", "玩", "⚽"],
+ [0, "finish", "終點", "🏁"],
+ [0, "aloud", "大聲地", "📢"],
+ [0, "time", "時間", "⏰"],
+ [0, "three", "三", "3️⃣"],
+ [0, "six", "六", "6️⃣"],
+ [0, "sixteen", "十六", "🔢"],
+ [0, "seventeen", "十七", "🔢"],
+ [0, "eighteen", "十八", "🔢"],
+ [0, "nineteen", "十九", "🔢"],
+ [0, "twenty", "二十", "🔢"],
+ [0, "add", "加", "➕"],
+ [0, "start", "起點", "🚦"],
+ [0, "pizza", "披薩", "🍕"],
+ [1, "weather", "天氣", "🌦️"],
+ [1, "sunny", "晴朗的", "☀️", "V"],
+ [1, "rainy", "下雨的", "🌧️", "V"],
+ [1, "cloudy", "多雲的", "☁️", "V"],
+ [1, "windy", "颳風的", "🌬️", "V"],
+ [1, "hot", "熱的", "🥵", "V"],
+ [1, "warm", "溫暖的", "🌤️", "V"],
+ [1, "cool", "涼爽的", "🍃", "V"],
+ [1, "cold", "冷的", "🥶", "V"],
+ [1, "stormy", "暴風雨的", "⛈️"],
+ [1, "snowy", "下雪的", "❄️"],
+ [1, "foggy", "有霧的", "🌫️"],
+ [1, "partly cloudy", "晴時多雲", "⛅"],
+ [1, "forecast", "預報", "📺"],
+ [1, "typhoon", "颱風", "🌀"],
+ [1, "kimono", "和服", "👘"],
+ [1, "pretty", "漂亮的", "🌸"],
+ [1, "today", "今天", "📅"],
+ [1, "fun", "樂趣", "🎉"],
+ [1, "go", "去", "🚶"],
+ [1, "count", "數數", "🧮"],
+ [1, "one", "一", "1️⃣"],
+ [1, "two", "二", "2️⃣"],
+ [1, "stop", "停", "🛑"],
+ [1, "grandma", "奶奶", "👵"],
+ [1, "very", "非常", "💯"],
+ [1, "song", "歌", "🎵"],
+ [1, "who", "誰", "🙋"],
+ [1, "what", "什麼", "❓"],
+ [1, "how", "如何", "🤔"],
+ [1, "ready", "準備好的", "🏃"],
+ [1, "friend", "朋友", "🧑‍🤝‍🧑"],
+ [2, "thirsty", "口渴的", "🥤", "V"],
+ [2, "hungry", "餓的", "🍔", "V"],
+ [2, "full", "飽的", "🍽️", "V"],
+ [2, "tired", "累的", "😪", "V"],
+ [2, "happy", "快樂的", "😄", "V"],
+ [2, "sad", "難過的", "😢", "V"],
+ [2, "angry", "生氣的", "😠", "V"],
+ [2, "worried", "擔心的", "😟"],
+ [2, "feelings", "感覺", "💭"],
+ [2, "OK", "還好", "👌"],
+ [2, "fine", "很好的", "👍"],
+ [2, "come", "來", "👋"],
+ [2, "open", "打開", "🚪"],
+ [2, "sesame", "芝麻", "🌾"],
+ [2, "welcome", "歡迎", "🤗"],
+ [2, "see", "看見", "👁️"],
+ [2, "talk", "談話", "💬"],
+ [2, "hooray", "萬歲", "🙌"],
+ [2, "when", "當…的時候", "⏳"],
+ [2, "music", "音樂", "🎶"],
+ [2, "run", "跑", "🏃"],
+ [2, "gap", "縫隙", "🕳️"],
+ [2, "cap", "帽子", "🧢"],
+ [2, "gut", "腸子", "🌭"],
+ [2, "cut", "切", "✂️"],
+ [2, "gum", "口香糖", "🍬"],
+ [2, "cop", "警察", "👮"],
+ [3, "outside", "外面", "🏞️"],
+ [3, "but", "但是", "↔️"],
+ [3, "go to", "去（某地）", "🚌"],
+ [3, "bored", "無聊的", "🥱"],
+ [3, "book", "書", "📚"],
+ [3, "home", "家", "🏠"],
+ [3, "zoo", "動物園", "🦁"],
+ [3, "day", "日子", "🗓️"],
+ [3, "a lot of", "很多", "➕"]]}
+};
+let KID="sis";try{const k=localStorage.getItem("vq_exam_kid");if(KIDS[k])KID=k}catch(e){}
+const KD=KIDS[KID],PFX=KD.pfx;
+const WORDS=KD.words.map(([u,en,zh,e,tag])=>({u,en,zh,e,tag:tag||""}));
+
+
+const HINT_COST=5;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const isLetter=c=>/[A-Za-z]/.test(c);
+const touch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
+let selUnit="0123",selMode=touch?"tiles":"type",mute=false;
+const pool=()=>selUnit==="V"?WORDS.filter(w=>w.tag==="V"):WORDS.filter(w=>selUnit.includes(String(w.u)));
+function show(id){["menu","game","result","hist","study","vocab"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+
+/* ===== 聲音 ===== */
+let AC=null;
+function ctx(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
+function beep(f,d=.12,type="sine",v=.12,delay=0){
+  if(mute)return;
+  try{const a=ctx(),t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d)}catch(e){}
+}
+const sndKey=()=>beep(520,.05,"triangle",.07);
+const sndOk=()=>{beep(660,.1);beep(880,.15,"sine",.12,.09)};
+const sndCombo=n=>[0,1,2].forEach(i=>beep(660+n*40+i*160,.12,"triangle",.1,i*.07));
+const sndBad=()=>beep(170,.28,"sawtooth",.08);
+const sndWin=()=>[523,659,784,1047,1319].forEach((f,i)=>beep(f,.22,"triangle",.14,i*.1));
+function speak(t,rate){if(mute||!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate||.85;speechSynthesis.speak(u)}
+document.querySelectorAll(".muteBtn").forEach(b=>b.onclick=()=>{
+  mute=!mute;
+  document.querySelectorAll(".muteBtn").forEach(x=>x.textContent=(mute?"🔇":"🔊")+(x.closest("#menu")?(mute?" 音效關":" 音效開"):""));
+});
+
+/* ===== 選單 ===== */
+const MODES=[
+  {id:"type",name:"⌨️ 打字",desc:"用鍵盤直接打出英文（電腦最快）。"},
+  {id:"tiles",name:"🔤 點字母",desc:"每一格有 5 個字母可以選，只有 1 個是對的，其他是長得或聽起來很像的字母（手機、平板方便）。"}
+];
+function renderMenu(){
+  $("unitOpts").innerHTML=KD.chips.map(([id,n])=>`<button class="chip ${id===selUnit?"sel":""}" data-u="${id}">${n}</button>`).join("");
+  $("modeOpts").innerHTML=MODES.map(m=>`<button class="chip ${m.id===selMode?"sel":""}" data-m="${m.id}">${m.name}</button>`).join("");
+  $("modeDesc").textContent=MODES.find(m=>m.id===selMode).desc;
+  $("cnt").textContent=pool().length;
+  $("histBtn").textContent=`📜 歷史紀錄（${loadHist().length}）`;
+  const mm=loadMast(),pl=pool(),mc={good:0,weak:0};pl.forEach(w=>{const k=masteryOf(w.en,mm);if(k==="good")mc.good++;if(k==="weak")mc.weak++});
+  $("masterySum").textContent=`熟練度：⭐已熟練 ${mc.good}／${pl.length}　🚩不熟字 ${pl.filter(w=>isHard(w.en,mm)).length}`;renderPlan();renderHard();
+  $("studyOpts").innerHTML=[["all","全部單字（不熟的排前面）"],["weak","只學還沒熟的"]].map(([id,n])=>`<button class="chip ${id===studyFilter?"sel":""}" data-sf="${id}">${n}</button>`).join("");
+}
+$("unitOpts").onclick=e=>{const b=e.target.closest("[data-u]");if(b){selUnit=b.dataset.u;renderMenu()}};
+$("modeOpts").onclick=e=>{const b=e.target.closest("[data-m]");if(b){selMode=b.dataset.m;renderMenu()}};
+let studyFilter="all";
+$("studyOpts").onclick=e=>{const b=e.target.closest("[data-sf]");if(b){studyFilter=b.dataset.sf;$("studyNote").textContent="";renderMenu()}};
+const UNIT_LABEL=Object.assign({"0":"開學複習","1":"Unit 1","2":"Unit 2","3":"Review 1"},Object.fromEntries(KD.chips.map(([a,b])=>[a,b.replace("🏷️ ","")])));const UL=u=>UNIT_LABEL[u]||("Unit "+u);
+$("startBtn").onclick=()=>start(pool());
+$("againBtn").onclick=()=>lastArgs?start(...lastArgs):start(pool());
+$("missBtn").onclick=()=>start([...lastMissed.values()],"錯題練習");
+$("homeBtn").onclick=()=>{show("menu");renderMenu()};
+
+/* ===== 遊戲 ===== */
+let G=null,lastMissed=new Map();
+let lastArgs=null;
+function start(words,label,planKey){
+  if(!words.length){show("menu");renderMenu();return}
+  lastArgs=[words,label,planKey];
+  if(G){clearInterval(G.timer)}
+  G={queue:shuffle(words).map(w=>({w,retry:false})),qi:0,score:0,combo:0,maxCombo:0,
+     firstTry:0,done:0,total:words.length,missed:new Map(),results:[],log:[],scope:label||UNIT_LABEL[selUnit],
+     planKey:planKey||null,t0:performance.now(),cur:null,state:"idle",timer:0,wordT0:0,typed:[],filled:[],hinted:[],hintUsed:false,mistakes:0,tileUsed:[],timeUp:false,hintsLeft:1};
+  updHintBtn();
+  show("game");
+  $("combo").textContent="";$("score").textContent="⭐ 0";
+  $("tip").textContent=(selMode==="type"?"直接用鍵盤打字（要大寫的用 Shift），Backspace 退格，打滿自動判斷":"每一格從 5 個相似的字母中選出正確的")+"　※注意大小寫";
+  G.timer=setInterval(tickTimer,100);
+  nextWord();
+}
+const elapsed=()=>(performance.now()-G.t0)/1000;
+function fmtT(s){s=Math.max(0,Math.floor(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
+function tickTimer(){
+  if(!G)return;
+  $("clock").textContent="⏱ "+fmtT(elapsed());
+  const total=G.queue.length;
+  $("gbar").firstElementChild.style.width=Math.min(100,(G.qi-(G.state==="play"?1:0))/total*100)+"%";
+}
+function nextWord(){
+  if(G.qi>=G.queue.length){
+    // 全部考完；有拼錯且時間還夠，就自動複習一輪
+    const redo=[...G.missed.values()].filter(w=>!G.queue.some(q=>q.retry&&q.w===w));
+    if(redo.length){
+      G.queue.push(...shuffle(redo).map(w=>({w,retry:true})));
+      $("fb").textContent="";
+    }else{finish("🎉 全部考完了！");return}
+  }
+  const item=G.queue[G.qi++];G.cur=item;const w=item.w;
+  G.chars=[...w.en];
+  G.filled=G.chars.map(c=>isLetter(c)?null:c);   // null = 待填
+  G.hinted=G.chars.map(()=>false);G.typed=[];G.hintUsed=false;G.mistakes=0;G.state="play";
+  G.tileUsed=[];G.wordT0=performance.now();
+  $("qe").textContent=w.e;$("qz").textContent=w.zh;
+  $("qu").textContent=UL(w.u);$("qu").className="qu u"+w.u;$("qt").classList.toggle("hide",w.tag!=="V");updFlagBtn();
+  $("fb").textContent="";$("fb").className="";
+  const retried=G.queue.filter(q=>q.retry).length;
+  $("prog").textContent=item.retry?`🔁 複習 ${G.qi-(G.queue.length-retried)}/${retried}`:`第 ${G.qi}/${G.total} 個`;
+  $("skipBtn").disabled=false;updHintBtn();
+  renderSlots();buildTiles();
+  speak(w.en);
+  if(selMode==="type"){$("typeIn").value="";$("typeIn").focus({preventScroll:true})}
+}
+function renderSlots(cls){
+  const cur=G.filled.findIndex((c,i)=>c===null&&isLetter(G.chars[i]));
+  $("slots").innerHTML=G.chars.map((c,i)=>{
+    if(c===" ")return `<span class="gap"></span>`;
+    if(!isLetter(c))return `<span class="ap">${c}</span>`;
+    const f=G.filled[i];
+    return `<span class="slot ${f?"f":""} ${G.hinted[i]?"hint":""} ${cls||""} ${(!cls&&i===cur)?"cur":""}">${f||""}</span>`;
+  }).join("");
+}
+function buildTiles(){
+  const box=$("tiles");
+  if(selMode!=="tiles"){box.innerHTML="";return}
+  // 每一格給 5 個選項：正確字母＋4 個相似的字母（母音配母音、子音配相近子音）
+  const idx=nextIdx();
+  if(idx<0){box.innerHTML="";return}
+  box.innerHTML=letterChoices(G.chars[idx]).map(c=>`<button class="tile" data-c="${c}">${c}</button>`).join("");
+}
+const SIMILAR={
+  a:"eiou",e:"aiou",i:"aeou",o:"aeiu",u:"aeio",y:"ieau",
+  b:"dphn",c:"kszg",d:"bptg",f:"vtph",g:"qjck",h:"nbkl",j:"gyzq",k:"cgxh",l:"thfi",m:"nwhr",
+  n:"mhru",p:"bqdt",q:"gpbd",r:"nlmw",s:"czxf",t:"dflk",v:"fwbz",w:"vmnh",x:"zskc",z:"sxjc"
+};
+function letterChoices(ch){
+  const lo=ch.toLowerCase(),up=ch!==lo;
+  const pool=shuffle([...(SIMILAR[lo]||"aeiou")].filter(x=>x!==lo)).slice(0,4);
+  return shuffle([lo,...pool]).map(x=>up?x.toUpperCase():x);
+}
+/* --- 輸入 --- */
+function nextIdx(){return G.filled.findIndex((c,i)=>c===null&&isLetter(G.chars[i]))}
+function putLetter(ch,fromTile){
+  if(!G||G.state!=="play")return;
+  const idx=nextIdx();if(idx<0)return;
+  sndKey();
+  if(fromTile){
+    // 點字母方塊：對才填入，錯的方塊變紅並記一次失誤
+    if(ch!==G.chars[idx]){G.mistakes++;sndBad();return false}
+  }
+  G.filled[idx]=ch;G.typed.push(idx);
+  renderSlots();
+  if(nextIdx()<0)judge(true);
+  return true;
+}
+function backspace(){
+  if(!G||G.state!=="play"||selMode==="tiles")return;
+  const idx=G.typed.pop();if(idx===undefined)return;
+  G.filled[idx]=null;renderSlots();
+}
+$("tiles").addEventListener("click",e=>{
+  const t=e.target.closest(".tile");if(!t||t.classList.contains("used"))return;
+  const r=putLetter(t.dataset.c,true);
+  if(r===true)buildTiles();
+  else{t.classList.add("bad");setTimeout(()=>t.classList.remove("bad"),350)}
+});
+document.addEventListener("keydown",e=>{
+  if(!G||G.state!=="play"||$("game").classList.contains("hide"))return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="Backspace"){e.preventDefault();backspace();return}
+  if(e.key==="Tab"){e.preventDefault();useHint();return}
+  if(selMode==="type"&&/^[a-zA-Z]$/.test(e.key)){e.preventDefault();putLetter(e.key,false)}
+  else if(selMode==="tiles"&&/^[a-zA-Z]$/.test(e.key)){
+    // 電腦鍵盤也能玩字母方塊模式
+    const t=[...document.querySelectorAll("#tiles .tile:not(.used)")].find(x=>x.dataset.c===e.key);
+    if(t)t.click();else{G.mistakes++;sndBad()}
+  }
+});
+// 手機打字：軟鍵盤輸入
+$("typeIn").addEventListener("input",e=>{
+  const v=e.target.value;e.target.value="";
+  for(const ch of v)if(/[a-zA-Z]/.test(ch))putLetter(ch,false);
+});
+$("slots").addEventListener("click",()=>{if(selMode==="type")$("typeIn").focus()});
+$("backBtn").onclick=backspace;
+$("hearBtn").onclick=()=>G&&G.cur&&speak(G.cur.w.en);
+$("hintBtn").onclick=()=>useHint();
+$("skipBtn").onclick=()=>{if(G&&G.state==="play")judge(false,"skip")};
+$("endBtn").onclick=()=>finish("已結束");
+function updFlagBtn(){const b=$("flagBtn");if(!G||!G.cur)return;const h=isHard(G.cur.w.en);b.textContent=h?"🚩 不熟字（按取消）":"🏳 標記不熟";b.classList.toggle("flagon",h)}
+$("flagBtn").onclick=()=>{if(!G||!G.cur)return;setHard(G.cur.w.en,!isHard(G.cur.w.en));updFlagBtn()};
+function updHintBtn(){
+  const b=$("hintBtn");if(!G)return;
+  b.textContent=G.hintsLeft>0?`💡 提示（剩 ${G.hintsLeft} 次）`:"💡 提示已用完";
+  b.disabled=G.hintsLeft<=0||G.state!=="play";
+}
+function useHint(){
+  if(!G||G.state!=="play"||G.hintsLeft<=0)return;
+  // 先清掉打錯的字母，再補上下一個正確字母
+  let idx=-1;
+  for(let i=0;i<G.chars.length;i++){
+    if(!isLetter(G.chars[i]))continue;
+    const f=G.filled[i];
+    if(f===null){idx=i;break}
+    if(f!==G.chars[i]&&!G.hinted[i]){
+      for(let j=i;j<G.chars.length;j++)if(isLetter(G.chars[j])&&!G.hinted[j]){G.filled[j]=null}
+      G.typed=G.typed.filter(k=>k<i);idx=i;break;
+    }
+  }
+  if(idx<0)return;
+  G.hintsLeft--;updHintBtn();
+  G.filled[idx]=G.chars[idx];G.hinted[idx]=true;
+  G.hintUsed=true;G.combo=0;$("combo").textContent="";
+  G.score=Math.max(0,G.score-HINT_COST);$("score").textContent="⭐ "+G.score;
+  sndKey();renderSlots();buildTiles();
+  if(nextIdx()<0)judge(true);
+}
+/* --- 判斷 --- */
+function judge(filledAll,why){
+  if(!G||G.state!=="play")return;
+  G.state="judge";
+  const w=G.cur.w;
+  let ok=false,caseOnly=false;
+  const typedStr=G.chars.map((c,i)=>isLetter(c)?(G.filled[i]??"_"):c).join("");
+  if(filledAll){
+    ok=G.chars.every((c,i)=>!isLetter(c)||G.filled[i]===c);   // 大小寫要完全一樣
+    caseOnly=!ok&&G.chars.every((c,i)=>!isLetter(c)||String(G.filled[i]).toLowerCase()===c.toLowerCase());
+  }
+  $("hintBtn").disabled=true;$("skipBtn").disabled=true;
+  recMast(w.en,ok&&!G.hintUsed&&G.mistakes===0,G.cur.retry);updFlagBtn();
+  if(ok){
+    const clean=!G.hintUsed&&G.mistakes===0;
+    G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);
+    const mult=1+Math.min(G.combo-1,5)*0.2;
+    const gain=Math.round((10+G.chars.filter(isLetter).length)*mult);
+    G.score+=gain;
+    if(!G.cur.retry){G.done++;if(clean)G.firstTry++}
+    G.results.push({w,ok:true});
+    G.log.push({en:w.en,zh:w.zh,u:w.u,ok:true,retry:G.cur.retry,hint:G.hintUsed,typed:typedStr});
+    // 這個字在複習時答對 → 從錯題移除
+    if(G.cur.retry)G.missed.delete(w.en);
+    $("slots").querySelectorAll(".slot").forEach(s=>s.classList.add("good","pop"));
+    $("fb").className="ok";$("fb").textContent=`✅ ${w.en} = ${w.zh}　+${gain}${G.combo>=2?`　🔥×${G.combo}`:""}`;
+    $("score").textContent="⭐ "+G.score;$("combo").textContent=G.combo>=2?"🔥 連擊 "+G.combo:"";
+    G.combo>=3?sndCombo(Math.min(G.combo,8)):sndOk();
+    speak(w.en);
+    setTimeout(()=>{if(G&&G.state==="judge")nextWord()},G.combo>=3?850:1100);
+  }else{
+    G.combo=0;$("combo").textContent="";
+    if(!G.cur.retry){G.done++}
+    G.missed.set(w.en,w);G.results.push({w,ok:false});
+    G.log.push({en:w.en,zh:w.zh,u:w.u,ok:false,retry:G.cur.retry,hint:G.hintUsed,skip:why==='skip',caseOnly,typed:typedStr});
+    // 顯示正確答案
+    G.filled=G.chars.map(c=>isLetter(c)?c:c);
+    const typedWrong=filledAll;
+    $("slots").classList.remove("shake");void $("slots").offsetWidth;$("slots").classList.add("shake");
+    renderSlots(typedWrong?"wrong":"rev");
+    // 標出拼錯的位置在重繪前已覆蓋；改為整排顯示答案
+    $("slots").querySelectorAll(".slot").forEach(s=>{s.classList.remove("wrong");s.classList.add("rev")});
+    $("fb").className="bad";
+    $("fb").textContent=(why==="skip"?"⏭ 跳過：":caseOnly?"🔠 大小寫不對：":"❌ 拼錯了：")+`正確是 ${w.en}（${w.zh}）`;
+    sndBad();speak(w.en);
+    setTimeout(()=>{if(G&&G.state==="judge")nextWord()},2300);
+  }
+}
+/* --- 結束 --- */
+let lastRec=null;
+function finish(title){
+  if(!G)return;
+  clearInterval(G.timer);
+  const x=G;G=null;
+  lastMissed=new Map(x.missed);
+  const used=(performance.now()-x.t0)/1000;
+  show("result");
+  const attempted=x.done,firstTry=x.firstTry;
+  const pct=x.total?Math.round(firstTry/x.total*100):0;
+  $("rStars").textContent=pct>=90?"🌟🌟🌟":pct>=70?"🌟🌟☆":pct>=40?"🌟☆☆":"☆☆☆";
+  $("rScore").textContent="⭐ "+x.score;
+  const bestKey=PFX+"_best_"+x.scope;let best=null,newRec=false;
+  if(x.done>=x.total&&x.scope!=="錯題練習"){
+    try{best=parseFloat(localStorage.getItem(bestKey))||null;if(!best||x.score>best){localStorage.setItem(bestKey,String(x.score));newRec=true;syncDirty()}}catch(e){}
+  }
+  $("rStats").innerHTML=[
+    `<b>${title}</b>　（${x.scope}）`,
+    `用時 ${fmtDur(used)}　・　考了 ${attempted}/${x.total} 個單字`,
+    `一次就拼對（沒用提示）：<b>${firstTry}</b> / ${x.total}（${pct}%）`,
+    `最高連擊：🔥 ${x.maxCombo}`,
+    newRec?"🎉 新的最高分紀錄！":(best?`最高分紀錄：${best}`:"")
+  ].filter(Boolean).join("<br>");
+  // 沒考到的單字（提前結束）也列入複習
+  const untested=x.queue.filter(q=>!q.retry&&!x.results.some(r=>r.w===q.w)).map(q=>q.w);
+  untested.forEach(w=>lastMissed.set(w.en,w));
+  const rows=[...x.missed.values()].map(w=>`<tr><td>${w.e}</td><td><b>${w.en}</b></td><td>${w.zh}</td><td>❌</td></tr>`)
+    .concat(untested.map(w=>`<tr><td>${w.e}</td><td><b>${w.en}</b></td><td>${w.zh}</td><td>⏳未考</td></tr>`));
+  $("rMiss").innerHTML=rows.length?`<b>需要再練習的單字（${rows.length}）</b><table>${rows.join("")}</table>`:"<b>🎊 所有單字都拼對了！</b>";
+  $("missBtn").classList.toggle("hide",!lastMissed.size);$("studyMissBtn").classList.toggle("hide",!lastMissed.size);
+  // ---- 自動存檔 ----
+  lastRec={id:Date.now(),date:new Date().toISOString(),name:$("nameIn").value.trim(),scope:x.scope,mode:selMode,
+    total:x.total,done:x.done,firstTry:x.firstTry,score:x.score,maxCombo:x.maxCombo,seconds:Math.round(used),title,
+    log:x.log,untested:untested.map(w=>({en:w.en,zh:w.zh,u:w.u}))};
+  if(x.log.length){
+    const h=loadHist();h.push(lastRec);
+    $("saveNote").textContent=saveHist(h)?"✅ 成績已自動儲存在這個瀏覽器（首頁的「歷史紀錄」可以看）。想留一份，請按下載。":"⚠️ 這個瀏覽器無法自動儲存，請按「下載成績單」自己留一份。";
+  }else $("saveNote").textContent="（還沒作答，沒有成績可存）";
+  $("dlBtn").disabled=!x.log.length;$("copyBtn").disabled=!x.log.length;
+  if(x.planKey&&x.log.length)recPlan(x);
+  if(!rows.length||pct>=70)sndWin();
+}
+/* ===== 成績匯出 / 歷史 ===== */
+const HKEY=PFX+"_history_v1",NKEY=PFX+"_name";
+function loadHist(){try{return JSON.parse(localStorage.getItem(HKEY)||"[]")}catch(e){return []}}
+function saveHist(a){try{localStorage.setItem(HKEY,JSON.stringify(a.slice(-300)));syncDirty();return true}catch(e){return false}}
+const p2=n=>String(n).padStart(2,"0");
+function fmtDate(iso){const d=new Date(iso);return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`}
+function fmtDur(sec){return `${Math.floor(sec/60)}分${p2(Math.floor(sec%60))}秒`}
+function statusOf(l){
+  if(l.ok)return l.retry?"複習後拼對":(l.hint?"拼對（用提示）":"一次拼對");
+  return l.skip?"跳過":(l.caseOnly?"大小寫錯":"拼錯");
+}
+const CSV_HEAD=["日期","姓名","範圍","作答方式","單元","單字","中文","結果","你的答案","用提示","回合"];
+function recRows(r){
+  const d=fmtDate(r.date),m=r.mode==="tiles"?"點字母":"打字";
+  const rows=r.log.map(l=>[d,r.name,r.scope,m,UL(l.u),l.en,l.zh,statusOf(l),l.typed,l.hint?"是":"否",l.retry?"複習":"第一輪"]);
+  (r.untested||[]).forEach(w=>rows.push([d,r.name,r.scope,m,UL(w.u),w.en,w.zh,"未考","","",""]));
+  return rows;
+}
+const csvEsc=v=>{v=String(v??"");return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function toCSV(recs){return "﻿"+[CSV_HEAD,...recs.flatMap(recRows)].map(r=>r.map(csvEsc).join(",")).join("\r\n")}
+async function download(name,text){
+  try{const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
+    if(dl){await dl.save({filename:name,data:text});return}}catch(e){if(e&&e.code==="declined")return}
+  const blob=new Blob([text],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);
+}
+function fileName(r){const d=new Date(r.date);return `拼字成績_${r.name||KD.name}_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}.csv`}
+function textReport(r){
+  const pct=r.total?Math.round(r.firstTry/r.total*100):0;
+  const wrong=[...new Set(r.log.filter(l=>!l.ok&&!l.retry).map(l=>`${l.en}（${l.zh}）`))];
+  const un=(r.untested||[]).map(w=>`${w.en}（${w.zh}）`);
+  return [`拼字挑戰成績`,`日期：${fmtDate(r.date)}`,r.name?`姓名：${r.name}`:"",`範圍：${r.scope}（${r.mode==="tiles"?"點字母":"打字"}）`,
+    `分數：${r.score}　一次就拼對：${r.firstTry}/${r.total}（${pct}%）　用時：${fmtDur(r.seconds)}　最高連擊：${r.maxCombo}`,
+    `拼錯的單字：${wrong.length?wrong.join("、"):"無"}`,un.length?`未考：${un.join("、")}`:""].filter(Boolean).join("\n");
+}
+$("dlBtn").onclick=()=>{if(lastRec)download(fileName(lastRec),toCSV([lastRec]))};
+$("copyBtn").onclick=async()=>{
+  if(!lastRec)return;const t=textReport(lastRec);let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+    try{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(_){}
+  }
+  $("copyBtn").textContent=ok?"✅ 已複製":"⚠️ 複製失敗，請改用下載";
+  setTimeout(()=>{$("copyBtn").textContent="📋 複製成績文字"},1800);
+};
+// 姓名記住
+try{$("nameIn").value=localStorage.getItem(NKEY)||""}catch(e){}
+$("nameIn").addEventListener("input",()=>{try{localStorage.setItem(NKEY,$("nameIn").value.trim());syncDirty()}catch(e){}});
+// 歷史紀錄
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function renderHist(){
+  const h=loadHist().slice().reverse();
+  $("hList").innerHTML=h.length?h.map(r=>{
+    const pct=r.total?Math.round(r.firstTry/r.total*100):0;
+    const rows=r.log.map(l=>`<tr><td><b>${esc(l.en)}</b></td><td>${esc(l.zh)}</td><td class="${l.ok?"ok-t":"bad-t"}">${statusOf(l)}</td><td>${l.ok?"":esc(l.typed)}</td></tr>`)
+      .concat((r.untested||[]).map(w=>`<tr><td><b>${esc(w.en)}</b></td><td>${esc(w.zh)}</td><td>未考</td><td></td></tr>`)).join("");
+    return `<details><summary>${fmtDate(r.date)}｜${esc(r.name||"（未填名）")}｜${esc(r.scope)}｜⭐${r.score}｜一次拼對 ${r.firstTry}/${r.total}（${pct}%）｜${fmtDur(r.seconds)}</summary>
+      <table><tr><th>單字</th><th>中文</th><th>結果</th><th>你的答案</th></tr>${rows}</table>
+      <div class="row"><button class="btn" data-dl="${r.id}">💾 下載這次</button><button class="btn" data-del="${r.id}">🗑 刪除這筆</button></div></details>`;
+  }).join(""):`<div class="tiny">還沒有紀錄。考完一次就會自動存在這裡。</div>`;
+  $("hAll").disabled=!h.length;$("hClear").disabled=!h.length;
+}
+$("histBtn").onclick=()=>{renderHist();show("hist")};
+$("hBack").onclick=()=>{show("menu");renderMenu()};
+$("hList").addEventListener("click",e=>{
+  const dl=e.target.closest("[data-dl]"),del=e.target.closest("[data-del]");
+  const h=loadHist();
+  if(dl){const r=h.find(x=>String(x.id)===dl.dataset.dl);if(r)download(fileName(r),toCSV([r]))}
+  if(del){
+    if(del.dataset.arm!=="1"){del.dataset.arm="1";del.textContent="再按一次確認刪除";setTimeout(()=>{del.dataset.arm="";del.textContent="🗑 刪除這筆"},3000);return}
+    {const m=loadMeta();m.hDel=[...m.hDel,String(del.dataset.del)].slice(-500);saveMeta(m)}saveHist(h.filter(x=>String(x.id)!==del.dataset.del));renderHist();
+  }
+});
+$("hAll").onclick=()=>{const h=loadHist();if(h.length)download(`拼字成績_全部紀錄_${fmtDate(new Date().toISOString()).replace(/[: ]/g,"").replace("-","").replace("-","")}.csv`,toCSV(h))};
+$("hClear").onclick=()=>{
+  const b=$("hClear");
+  if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="再按一次確認清空";setTimeout(()=>{b.dataset.arm="";b.textContent="🗑 清空"},3000);return}
+  try{localStorage.removeItem(HKEY);const m=loadMeta();m.hClear=Date.now();saveMeta(m);syncDirty()}catch(e){}b.dataset.arm="";b.textContent="🗑 清空";renderHist();
+};
+/* ===== 熟練度（考試與學習共用）===== */
+const MKEY=PFX+"_mastery_v1";
+function loadMast(){try{return JSON.parse(localStorage.getItem(MKEY)||"{}")}catch(e){return {}}}
+function saveMast(m){try{localStorage.setItem(MKEY,JSON.stringify(m));syncDirty()}catch(e){}}
+function recMast(en,good,noStreak){const m=loadMast(),o=m[en]||{r:0,w:0,last:"",t:0};
+  if(o.hard===undefined)o.hard=o.last==="bad";
+  if(good){o.r++;if(!noStreak){o.c=(o.c||0)+1;if(o.hard&&o.c>=2)o.hard=false}}else{o.w++;o.c=0;o.hard=true}
+  o.last=good?"ok":"bad";o.t=Date.now();m[en]=o;saveMast(m)}
+function isHard(en,m){const o=(m||loadMast())[en];return !!o&&(o.hard===undefined?o.last==="bad":o.hard)}
+function setHard(en,v){const m=loadMast(),o=m[en]||{r:0,w:0,last:"",t:0};o.hard=v;o.c=0;o.t=Date.now();m[en]=o;saveMast(m)}
+const hardWords=()=>{const m=loadMast();return WORDS.filter(w=>isHard(w.en,m))};
+function masteryOf(en,m){const o=(m||loadMast())[en];if(!o)return "new";if(o.last==="bad")return "weak";if(o.last==="ok"&&o.r>=2)return "good";return "mid"}
+const M_LABEL={new:"🆕 新單字",weak:"❌ 需加強",mid:"🔸 學習中",good:"⭐ 已熟練"};
+const M_ORDER={weak:0,new:1,mid:2,good:3};
+
+/* ===== 學習模式：① 看＋聽 → ② 看著抄 → ③ 蓋起來默寫 ===== */
+let S=null;
+const STEP_TXT={1:"① 看一看・聽一聽",2:"② 跟著拼（看著抄）",3:"③ 默寫（蓋起來）"};
+function capHTML(en){return [...en].map(c=>c===" "?'<span style="display:inline-block;width:.45em"></span>':`<span class="${/[A-Z]/.test(c)?"cap":""}">${esc(c)}</span>`).join("")}
+function startStudy(words,label,force){
+  const m=loadMast();let list=words.slice();
+  if(!force&&studyFilter==="weak")list=list.filter(w=>masteryOf(w.en,m)!=="good");
+  if(!list.length){show("menu");renderMenu();$("studyNote").textContent="🎉 這個範圍的單字都已經熟練了！想再複習，請選「全部單字」。";return}
+  $("studyNote").textContent="";
+  list.sort((a,b)=>M_ORDER[masteryOf(a.en,m)]-M_ORDER[masteryOf(b.en,m)]||Math.random()-.5);
+  S={words:list,i:0,stage:1,state:"idle",chars:[],filled:[],typed:[],peek:false,tries3:0,results:[],label:label||UNIT_LABEL[selUnit]};
+  show("study");$("sCard").classList.remove("hide");$("sSum").classList.add("hide");
+  $("sTip").textContent=selMode==="type"?"用鍵盤打字，Backspace 退格（要大寫的用 Shift）":"每一格從 5 個相似的字母中選出正確的";
+  studyWord();
+}
+function studyWord(){
+  const w=S.words[S.i];S.w=w;S.chars=[...w.en];S.tries3=0;S.peek=false;
+  $("sE").textContent=w.e;$("sZ").textContent=w.zh;
+  $("sU").textContent=UL(w.u);$("sU").className="qu u"+w.u;$("sT").classList.toggle("hide",w.tag!=="V");
+  $("sProg").textContent=`第 ${S.i+1}/${S.words.length} 個`;
+  $("sBar").style.width=(S.i/S.words.length*100)+"%";
+  setStage(1);
+}
+function setStage(n){
+  S.stage=n;S.state=n===1?"read":"spell";
+  S.filled=S.chars.map(c=>isLetter(c)?null:c);S.typed=[];
+  $("sStep").textContent=STEP_TXT[n];
+  $("sWord").innerHTML=capHTML(S.w.en)+(/[A-Z]/.test(S.w.en)?'<div class="legend">紅色字母要大寫</div>':"");
+  $("sWord").classList.toggle("hide",n===3);
+  $("sSlots").classList.toggle("hide",n===1);
+  $("sTiles").classList.toggle("hide",n===1||selMode!=="tiles");
+  $("sRow1").classList.toggle("hide",n!==1);
+  $("sSkip").classList.toggle("hide",n!==1);
+  $("sPeek").classList.toggle("hide",n!==3);
+  $("sLook").classList.toggle("hide",n===1);
+  $("sBackBtn").classList.toggle("hide",n===1||selMode==="tiles");
+  $("sFb").textContent="";$("sFb").className="";
+  if(n===1)speak(S.w.en);
+  else{
+    sRenderSlots();sBuildTiles();
+    if(n===3)speak(S.w.en);
+    if(selMode==="type"){$("sTypeIn").value="";$("sTypeIn").focus({preventScroll:true})}
+  }
+}
+function sRenderSlots(cls){
+  const cur=S.filled.findIndex((c,i)=>c===null&&isLetter(S.chars[i]));
+  $("sSlots").innerHTML=S.chars.map((c,i)=>{
+    if(c===" ")return `<span class="gap"></span>`;
+    if(!isLetter(c))return `<span class="ap">${c}</span>`;
+    const f=S.filled[i];
+    return `<span class="slot ${f?"f":""} ${cls||""} ${(!cls&&i===cur)?"cur":""}">${f||""}</span>`;
+  }).join("");
+}
+function sBuildTiles(){
+  const box=$("sTiles");
+  if(selMode!=="tiles"){box.innerHTML="";return}
+  const idx=sNextIdx();
+  if(idx<0){box.innerHTML="";return}
+  box.innerHTML=letterChoices(S.chars[idx]).map(c=>`<button class="tile" data-c="${c}">${c}</button>`).join("");
+}
+function sNextIdx(){return S.filled.findIndex((c,i)=>c===null&&isLetter(S.chars[i]))}
+function sPut(ch,fromTile){
+  if(!S||S.state!=="spell")return;
+  const idx=sNextIdx();if(idx<0)return;
+  sndKey();
+  if(fromTile&&ch!==S.chars[idx]){sndBad();return false}
+  S.filled[idx]=ch;S.typed.push(idx);sRenderSlots();
+  if(sNextIdx()<0)sJudge();
+  return true;
+}
+function sBackspace(){
+  if(!S||S.state!=="spell"||selMode==="tiles")return;
+  const i=S.typed.pop();if(i===undefined)return;S.filled[i]=null;sRenderSlots();
+}
+function sJudge(){
+  if(!S||S.state!=="spell")return;
+  const ok=S.chars.every((c,i)=>!isLetter(c)||S.filled[i]===c);
+  const w=S.w;
+  if(S.stage===2){
+    if(ok){
+      S.state="wait";sndOk();speak(w.en);
+      $("sSlots").querySelectorAll(".slot").forEach(x=>x.classList.add("good","pop"));
+      $("sFb").className="ok";$("sFb").textContent="✅ 很好！現在蓋起來，自己默寫一次";
+      setTimeout(()=>{if(S&&S.w===w&&S.state==="wait")setStage(3)},1100);
+    }else{
+      sndBad();S.state="wait";
+      const caseOnly=S.chars.every((c,i)=>!isLetter(c)||String(S.filled[i]).toLowerCase()===c.toLowerCase());
+      $("sSlots").classList.remove("shake");void $("sSlots").offsetWidth;$("sSlots").classList.add("shake");
+      $("sFb").className="bad";$("sFb").textContent=caseOnly?"🔠 大小寫不對，看看紅色字母，再試一次":"❌ 不太一樣，看著上面的單字再試一次";
+      setTimeout(()=>{if(S&&S.w===w&&S.stage===2){S.filled=S.chars.map(c=>isLetter(c)?null:c);S.typed=[];S.state="spell";sRenderSlots();sBuildTiles();$("sFb").textContent="";if(selMode==="type")$("sTypeIn").focus({preventScroll:true})}},1100);
+    }
+    return;
+  }
+  // 階段 3：默寫
+  S.tries3++;
+  if(ok){
+    const clean=S.tries3===1&&!S.peek;
+    S.state="wait";clean?sndOk():sndBad();speak(w.en);
+    $("sSlots").querySelectorAll(".slot").forEach(x=>x.classList.add("good","pop"));
+    $("sFb").className="ok";$("sFb").textContent=clean?`🌟 默寫一次就對！${w.en} = ${w.zh}`:`✅ 對了！${w.en} = ${w.zh}（再多練習幾次會更熟）`;
+    sFinishWord(clean);
+  }else{
+    S.state="wait";sndBad();speak(w.en);
+    const caseOnly=S.chars.every((c,i)=>!isLetter(c)||String(S.filled[i]).toLowerCase()===c.toLowerCase());
+    S.filled=[...S.chars];sRenderSlots("rev");
+    $("sSlots").classList.remove("shake");void $("sSlots").offsetWidth;$("sSlots").classList.add("shake");
+    $("sFb").className="bad";$("sFb").textContent=`${caseOnly?"🔠 大小寫不對：":"❌ 差一點：正確是 "}${w.en}（${w.zh}）`;
+    if(S.tries3>=2)sFinishWord(false);
+    else setTimeout(()=>{if(S&&S.w===w&&S.state==="wait"){setStage(2);$("sFb").className="";$("sFb").textContent="先抄一遍，再默寫一次";}},2400);
+  }
+}
+function sFinishWord(clean){
+  const w=S.w;recMast(w.en,clean,true);S.results.push({w,clean});
+  setTimeout(()=>{if(!S||S.w!==w)return;S.i++;S.i>=S.words.length?studyEnd(true):studyWord()},clean?1200:2400);
+}
+function studyEnd(complete){
+  if(!S)return;
+  const x=S;S=null;
+  $("sCard").classList.add("hide");$("sSum").classList.remove("hide");
+  const clean=x.results.filter(r=>r.clean).length,n=x.results.length;
+  const weak=x.results.filter(r=>!r.clean).map(r=>r.w);
+  $("sStars").textContent=!n?"📖":(clean===n?"🌟🌟🌟":clean/n>=.6?"🌟🌟☆":"🌟☆☆");
+  $("sBig").textContent=n?`默寫一次對 ${clean} / ${n}`:"還沒學完任何單字";
+  $("sStats").innerHTML=`<b>${complete?"🎉 這一輪學完了！":"已結束學習"}</b>（${esc(x.label)}）<br>學了 ${n} 個單字，再想一想：<b>${weak.length}</b> 個還不夠熟`;
+  $("sList").innerHTML=weak.length?`<b>還不夠熟的單字</b><table>${weak.map(w=>`<tr><td>${w.e}</td><td><b>${esc(w.en)}</b></td><td>${esc(w.zh)}</td></tr>`).join("")}</table>`:(n?"<b>🎊 每一個都默寫對了！</b>":"");
+  lastStudyWeak=weak;
+  $("sAgain").classList.toggle("hide",!weak.length);
+  if(n&&clean===n)sndWin();
+}
+let lastStudyWeak=[];
+$("studyBtn").onclick=()=>startStudy(pool());
+$("studyMissBtn").onclick=()=>startStudy([...lastMissed.values()],"拼錯的單字",true);
+$("sAgain").onclick=()=>startStudy(lastStudyWeak,"不熟的單字",true);
+$("sToTest").onclick=()=>start(pool());
+$("sHome").onclick=()=>{show("menu");renderMenu()};
+$("sEnd").onclick=()=>studyEnd(false);
+$("sNext").onclick=()=>{if(S&&S.state==="read")setStage(2)};
+$("sSkip").onclick=()=>{if(S&&S.state==="read")setStage(3)};
+$("sLook").onclick=()=>{if(S&&S.stage>1&&S.state!=="wait")setStage(1)};
+$("sHear").onclick=()=>S&&S.w&&speak(S.w.en);
+$("sSlow").onclick=()=>S&&S.w&&speak(S.w.en,.45);
+$("sBackBtn").onclick=sBackspace;
+$("sPeek").onclick=()=>{
+  if(!S||S.stage!==3||S.state!=="spell")return;
+  S.peek=true;$("sWord").classList.remove("hide");
+  setTimeout(()=>{if(S&&S.stage===3)$("sWord").classList.add("hide")},1600);
+};
+$("sTiles").addEventListener("click",e=>{
+  const t=e.target.closest(".tile");if(!t||t.classList.contains("used"))return;
+  const r=sPut(t.dataset.c,true);
+  if(r===true)sBuildTiles();
+  else if(r===false){t.classList.add("bad");setTimeout(()=>t.classList.remove("bad"),350)}
+});
+$("sSlots").addEventListener("click",()=>{if(selMode==="type"&&S)$("sTypeIn").focus()});
+$("sTypeIn").addEventListener("input",e=>{
+  const v=e.target.value;e.target.value="";
+  for(const ch of v)if(/[a-zA-Z]/.test(ch))sPut(ch,false);
+});
+document.addEventListener("keydown",e=>{
+  if(!S||$("study").classList.contains("hide"))return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(S.state==="read"){if(e.key==="Enter"||e.key===" "){e.preventDefault();setStage(2)}return}
+  if(S.state!=="spell")return;
+  if(e.key==="Backspace"){e.preventDefault();sBackspace();return}
+  if(/^[a-zA-Z]$/.test(e.key)){
+    e.preventDefault();
+    if(selMode==="type")sPut(e.key,false);
+    else{const t=[...document.querySelectorAll("#sTiles .tile:not(.used)")].find(x=>x.dataset.c===e.key);if(t)t.click();else sndBad()}
+  }
+});
+/* ===== 單字表 ===== */
+let vHardOnly=false;
+function renderVocab(){
+  const m=loadMast(),p=vHardOnly?hardWords():pool(),cnt={new:0,weak:0,mid:0,good:0};
+  $("vTitle").textContent=vHardOnly?"🚩 不熟字清單":"📚 單字表";
+  $("vTable").innerHTML=(p.length?`<tr><th></th><th>單字</th><th>中文</th><th>熟練度</th><th>不熟</th></tr>`:`<tr><td class="tiny">${vHardOnly?"🎉 目前沒有不熟字":"沒有單字"}</td></tr>`)+p.map(w=>{
+    const st=masteryOf(w.en,m),o=m[w.en],h=isHard(w.en,m);cnt[st]++;
+    return `<tr><td>${w.e}</td><td><button class="btn" data-say="${esc(w.en)}">🔊 ${esc(w.en)}</button>${w.tag==="V"?'<br><span class="qt" style="margin:4px 0 0">Vocabulary</span>':""}</td><td>${esc(w.zh)}<div class="tiny" style="text-align:left">${UL(w.u)}</div></td><td><span class="mtag">${M_LABEL[st]}</span>${o?`<div class="tiny" style="text-align:left">對 ${o.r}・錯 ${o.w}</div>`:""}</td><td><button class="btn ${h?"flagon":""}" data-flag="${esc(w.en)}">${h?"🚩":"🏳"}</button></td></tr>`}).join("");
+  $("vSum").textContent=`⭐已熟練 ${cnt.good}　🔸學習中 ${cnt.mid}　❌需加強 ${cnt.weak}　🆕新單字 ${cnt.new}（${vHardOnly?"不熟字":UNIT_LABEL[selUnit]}）`;
+}
+$("vocabBtn").onclick=()=>{vHardOnly=false;renderVocab();show("vocab")};
+$("vBack").onclick=()=>{show("menu");renderMenu()};
+$("vStudy").onclick=()=>vHardOnly?startStudy(hardWords(),"不熟字",true):startStudy(pool());
+$("vTable").addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)speak(b.dataset.say);const f=e.target.closest("[data-flag]");if(f){setHard(f.dataset.flag,!isHard(f.dataset.flag));renderVocab()}});
+$("vReset").onclick=()=>{
+  const b=$("vReset");
+  if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="再按一次確認重設";setTimeout(()=>{b.dataset.arm="";b.textContent="♻ 重設熟練度"},3000);return}
+  try{localStorage.removeItem(MKEY);const m=loadMeta();m.mReset=Date.now();saveMeta(m);syncDirty()}catch(e){}b.dataset.arm="";b.textContent="♻ 重設熟練度";renderVocab();
+};
+
+/* ===== 換裝置：進度代碼／進度檔／雲端同步 ===== */
+const META=PFX+"_meta_v1";
+function loadMeta(){const d={mReset:0,hClear:0,hDel:[]};try{return Object.assign(d,JSON.parse(localStorage.getItem(META)||"{}"))}catch(e){return d}}
+function saveMeta(m){try{localStorage.setItem(META,JSON.stringify(m))}catch(e){}}
+function getBest(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(PFX+"_best_")===0)o[k.slice((PFX+"_best_").length)]=parseFloat(localStorage.getItem(k))||0}}catch(e){}return o}
+function makeSnap(slim){
+  let h=loadHist();
+  if(slim)h=h.map((r,i)=>i>=h.length-40?r:Object.assign({},r,{log:[]}));
+  let name="";try{name=localStorage.getItem(NKEY)||""}catch(e){}
+  return {app:PFX,v:1,saved:Date.now(),name:name,mast:loadMast(),hist:h,best:getBest(),meta:loadMeta(),plan:loadPlan()};
+}
+function mergeSnap(r){
+  if(!r||r.app!==PFX)throw new Error(r&&r.app?"這是另一個孩子的進度代碼，請先切換到對的孩子":"格式不對");
+  const lm=loadMeta(),rm=r.meta||{};
+  const meta={mReset:Math.max(lm.mReset||0,rm.mReset||0),hClear:Math.max(lm.hClear||0,rm.hClear||0),hDel:[...new Set([...(lm.hDel||[]),...(rm.hDel||[])])].slice(-500)};
+  const A=loadMast(),B=r.mast||{},M={};
+  new Set([...Object.keys(A),...Object.keys(B)]).forEach(k=>{
+    const a=A[k],b=B[k],pick=!a?b:!b?a:((b.t||0)>(a.t||0)?b:a);
+    if(pick&&(pick.t||0)>meta.mReset)M[k]=pick;
+  });
+  const byId={};
+  [...(r.hist||[]),...loadHist()].forEach(x=>{if(x&&x.id!=null){const old=byId[x.id];if(!old||(old.log||[]).length<(x.log||[]).length)byId[x.id]=x}});
+  const del=new Set(meta.hDel);
+  const H=Object.values(byId).filter(x=>x.id>meta.hClear&&!del.has(String(x.id))).sort((a,b)=>a.id-b.id).slice(-300);
+  const nb=r.best||{},lb=getBest();
+  try{
+    localStorage.setItem(MKEY,JSON.stringify(M));
+    localStorage.setItem(HKEY,JSON.stringify(H));
+    saveMeta(meta);mergePlan(r.plan||{});
+    Object.keys(nb).forEach(k=>{if((nb[k]||0)>(lb[k]||0))localStorage.setItem(PFX+"_best_"+k,String(nb[k]))});
+    if(r.name&&!($("nameIn").value.trim())){localStorage.setItem(NKEY,r.name);$("nameIn").value=r.name}
+  }catch(e){throw new Error("這個瀏覽器不能儲存")}
+  renderMenu();
+  return {words:Object.keys(M).length,hist:H.length};
+}
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+const unb64=s=>decodeURIComponent(escape(atob(s)));
+function syMsg(t,bad){const e=$("syMsg");e.textContent=t;e.style.color=bad?"#dc2626":"#15803d"}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){
+    try{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();return ok}catch(_){return false}}
+}
+function importText(t){
+  t=(t||"").trim();if(!t){syMsg("還沒有內容",1);return}
+  try{
+    const txt=t[0]==="{"?t:unb64(t.replace(/\s+/g,""));
+    const r=mergeSnap(JSON.parse(txt));
+    syMsg(`✅ 匯入完成：熟練度 ${r.words} 個單字、歷史 ${r.hist} 筆`);
+    $("syText").value="";syncDirty();
+  }catch(e){syMsg("❌ 無法匯入，請確認代碼完整貼上（"+e.message+"）",1)}
+}
+$("syCopy").onclick=async()=>{
+  const code=b64(JSON.stringify(makeSnap(true)));
+  const ok=await copyText(code);
+  if(ok)syMsg("✅ 已複製！到新裝置貼上即可（代碼只含熟練度、成績摘要；完整逐題紀錄請用進度檔）");
+  else{$("syText").value=code;$("syText").select();syMsg("請手動全選複製上面的代碼")}
+};
+$("syFile").onclick=async()=>{
+  const d=new Date();
+  await download(`拼字進度_${KD.name}_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}.json`,JSON.stringify(makeSnap(false)));
+  syMsg("已下載進度檔，傳到新裝置後用「選擇進度檔」匯入");
+};
+$("syPaste").onclick=()=>importText($("syText").value);
+$("syPick").onclick=()=>$("syFileIn").click();
+$("syFileIn").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();rd.onload=()=>importText(String(rd.result));rd.onerror=()=>syMsg("讀不到檔案",1);rd.readAsText(f);e.target.value="";
+};
+/* 雲端同步（只有發佈成網頁、並登入 Claude 時才會啟用） */
+let cloudDoc=null,cloudTimer=0,cloudBusy=false;
+function cloudNote(t){$("cloudNote").textContent=t}
+function syncDirty(){
+  if(!cloudDoc)return;
+  clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudPush,1500);
+}
+async function cloudPush(){
+  if(!cloudDoc||cloudBusy)return;cloudBusy=true;
+  try{await cloudDoc.set({payload:JSON.stringify(makeSnap(true)),saved:Date.now()});cloudNote("☁️ 雲端同步已開啟：進度會自動同步到登入同一個 Claude 帳號的裝置")}
+  catch(e){cloudNote("☁️ 雲端暫時存不進去，進度仍保存在本機；可用下方代碼備份")}
+  cloudBusy=false;
+}
+async function cloudInit(){
+  cloudNote("💾 進度存在「這台裝置的這個瀏覽器」：換手機／電腦、換瀏覽器、用無痕模式、清除瀏覽資料，都看不到原本進度。換裝置前請先「複製進度代碼」或「下載進度檔」，到新裝置匯入。");
+  try{
+    if(!(window.claude&&window.claude.use))return;
+    const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    cloudDoc=db.collection("data/users/"+id).doc(PFX+"_progress");
+    const snap=await cloudDoc.get();
+    if(snap.exists){const d=snap.data();if(d&&d.payload){try{mergeSnap(JSON.parse(d.payload))}catch(e){}}}
+    await cloudPush();
+  }catch(e){cloudDoc=null}
+}
+cloudInit();
+
+/* ===== 期末考計畫 ===== */
+const EXAMS=["2027-01-07","2027-01-08"],PLAN_FROM="2026-12-23",PLAN_TO="2027-01-06",R1_DAYS=8;
+const PKEY=PFX+"_exam_plan_v1";
+const dkey=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const dOf=k=>new Date(k+"T00:00:00");
+const dLabel=k=>{const d=dOf(k);return `${d.getMonth()+1}/${d.getDate()}（${"日一二三四五六"[d.getDay()]}）`};
+function loadPlan(){try{return JSON.parse(localStorage.getItem(PKEY)||"{}")}catch(e){return {}}}
+function savePlan(p){try{localStorage.setItem(PKEY,JSON.stringify(p));syncDirty()}catch(e){}}
+function mergePlan(r){const P=loadPlan();Object.keys(r).forEach(k=>{const a=P[k],b=r[k];if(!a||(b.done&&!a.done)||((b.done===a.done)&&(b.t||0)>(a.t||0)))P[k]=b});try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}}
+function planDays(){
+  const days=[];const d=dOf(PLAN_FROM),end=dOf(PLAN_TO);
+  while(d<=end){days.push(dkey(d));d.setDate(d.getDate()+1)}
+  const order=[0,1,2,3].flatMap(u=>WORDS.filter(w=>w.u===u));
+  const chunk=(a,n)=>Array.from({length:n},(_,i)=>a.slice(Math.round(i*a.length/n),Math.round((i+1)*a.length/n)));
+  const r1=days.slice(0,R1_DAYS),r2=days.slice(R1_DAYS),c1=chunk(order,r1.length),c2=chunk(order,r2.length);
+  return [...r1.map((k,i)=>({key:k,round:1,words:c1[i]})),...r2.map((k,i)=>({key:k,round:2,words:c2[i]}))];
+}
+function recPlan(x){
+  const P=loadPlan(),old=P[x.planKey];
+  const rec={t:Date.now(),done:x.done>=x.total,attempted:x.done,total:x.total,firstTry:x.firstTry,
+    wrong:[...new Set(x.log.filter(l=>!l.ok&&!l.retry).map(l=>l.en))],tries:((old&&old.tries)||0)+1};
+  if(old&&old.done&&!rec.done){old.tries=rec.tries;P[x.planKey]=old}else P[x.planKey]=rec;
+  savePlan(P);
+  $("saveNote").textContent+=rec.done?`　📅 ${dLabel(x.planKey)} 的進度已完成！`:`　📅 ${dLabel(x.planKey)} 還沒考完（${rec.attempted}/${rec.total}），回選單可以再考一次。`;
+}
+function renderPlan(){
+  const P=loadPlan(),days=planDays(),today=dkey(new Date()),m=loadMast();
+  const left=Math.round((dOf(EXAMS[0])-dOf(today))/864e5);
+  const dn=r=>days.filter(d=>d.round===r&&P[d.key]&&P[d.key].done).length,n1=days.filter(d=>d.round===1).length,n2=days.length-n1;
+  const tested=r=>days.filter(d=>d.round===r&&P[d.key]&&P[d.key].done).reduce((a,d)=>a+d.words.length,0);
+  const late=days.filter(d=>d.key<today&&!(P[d.key]&&P[d.key].done)).length;
+  $("planHead").innerHTML=`<div class="cd">${left>0?`距離期末考（1/7）還有 <b>${left}</b> 天`:left===0?"<b>今天期末考，加油！</b>":left===-1?"<b>今天第二天期末考，加油！</b>":"期末考結束了，辛苦了！"}</div>
+    <div class="tiny" style="text-align:left">第 1 輪：${dn(1)}/${n1} 天（${tested(1)}/${WORDS.length} 字）</div><div class="pbar"><i style="width:${tested(1)/WORDS.length*100}%"></i></div>
+    <div class="tiny" style="text-align:left">第 2 輪：${dn(2)}/${n2} 天（${tested(2)}/${WORDS.length} 字）</div><div class="pbar"><i style="width:${tested(2)/WORDS.length*100}%;background:#8b5cf6"></i></div>
+    ${late?`<div class="tiny" style="text-align:left;color:#c2410c;font-weight:700">⚠️ 有 ${late} 天還沒補考，點橘色的日期補考</div>`:""}`;
+  const row=d=>{
+    const r=P[d.key],isT=d.key===today,past=d.key<today;
+    const st=r&&r.done?`✅ 完成・一次拼對 ${r.firstTry}/${r.total}${r.tries>1?`（考了 ${r.tries} 次）`:""}`:r?`⏸ 考到 ${r.attempted}/${r.total}，再考一次`:past?"⚠️ 還沒考，要補考":isT?"👉 今天要考":"還沒到";
+    const hard=d.words.filter(w=>isHard(w.en,m)).length;
+    const cls=["day",r&&r.done?"done":"",isT?"today":"",past&&!(r&&r.done)?"late":""].join(" ");
+    return `<details class="${cls}"${isT?" open":""}><summary><span class="dd">${dLabel(d.key)}${isT?" 今天":""}</span><span class="rd r${d.round}">第${d.round}輪</span><span>${d.words.length} 字${hard?`・🚩${hard}`:""}</span><span class="st">${st}</span><button class="btn go" data-pday="${d.key}">${r&&r.done?"再考":"開始"}</button></summary>
+      <div class="dw">${d.words.map(w=>`<span class="${isHard(w.en,m)?"h":""} ${w.tag==="V"?"v":""}">${isHard(w.en,m)?"🚩":""}${esc(w.en)}</span>`).join("")}</div>
+      <div class="row" style="justify-content:flex-start;margin:0 0 10px"><button class="btn" data-pstudy="${d.key}">📖 先學這天的單字</button>${r&&r.wrong&&r.wrong.length?`<button class="btn" data-pwrong="${d.key}">📝 考這天拼錯的（${r.wrong.length}）</button>`:""}</div></details>`;
+  };
+  const exRow=k=>`<details class="day exam${k===today?" today":""}"${k===today?" open":""}><summary><span class="dd">${dLabel(k)}</span><span class="rd ex">期末考</span><span class="st">🏁 厚德期末考</span><button class="btn go" data-phard="1">考前測不熟字</button></summary>
+    <div class="row" style="justify-content:flex-start;margin:0 0 10px"><button class="btn" data-pall="1">📝 全部單字再考一次（${WORDS.length}）</button></div></details>`;
+  $("planList").innerHTML=days.map(row).join("")+EXAMS.map(exRow).join("");
+}
+function renderHard(){
+  const h=hardWords();
+  $("hardSum").textContent=h.length?`目前有 ${h.length} 個不熟字`:"🎉 目前沒有不熟字";
+  ["hardTest","hardStudy"].forEach(id=>$(id).disabled=!h.length);
+}
+const dayOf=k=>planDays().find(d=>d.key===k);
+$("planList").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  if(b.dataset.pday){const d=dayOf(b.dataset.pday);start(d.words,`${dLabel(d.key)} 第${d.round}輪`,d.key)}
+  else if(b.dataset.pstudy){const d=dayOf(b.dataset.pstudy);startStudy(d.words,`${dLabel(d.key)} 第${d.round}輪`,true)}
+  else if(b.dataset.pwrong){const r=loadPlan()[b.dataset.pwrong];start(WORDS.filter(w=>r.wrong.includes(w.en)),`${dLabel(b.dataset.pwrong)} 拼錯的`)}
+  else if(b.dataset.phard){const h=hardWords();if(h.length)start(h,"不熟字測驗");else{b.textContent="🎉 沒有不熟字"}}
+  else if(b.dataset.pall)start(WORDS,"期末總複習");
+});
+$("hardTest").onclick=()=>start(hardWords(),"不熟字測驗");
+$("hardStudy").onclick=()=>startStudy(hardWords(),"不熟字",true);
+$("hardList").onclick=()=>{vHardOnly=true;renderVocab();show("vocab")};
+/* 孩子切換 */
+$("kidOpts").innerHTML=Object.entries(KIDS).map(([k,v])=>`<button class="kid ${k===KID?"sel":""}" data-kid="${k}">${v.icon} ${v.name}</button>`).join("");
+$("kidOpts").onclick=e=>{const b=e.target.closest("[data-kid]");if(!b||b.dataset.kid===KID)return;try{localStorage.setItem("vq_exam_kid",b.dataset.kid)}catch(err){}location.reload()};
+$("subT").textContent=KD.sub+`（${WORDS.length} 個單字）`;
+$("rule6").textContent=KD.rule6;
+$("nameIn").placeholder=`輸入名字（預設：${KD.name}）`;
+document.title=`期末考拼字衝刺・${KD.name}`;
+renderMenu();
+</script>
+</body>
+</html>
