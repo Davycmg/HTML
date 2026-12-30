@@ -1146,7 +1146,7 @@ $("vBack").onclick=()=>{show("menu");renderMenu()};
 $("vStudy").onclick=()=>vHardOnly?startStudy(hardWords(),"不熟字",true):startStudy(pool());
 $("vTable").addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)speak(b.dataset.say);const f=e.target.closest("[data-flag]");if(f){setHard(f.dataset.flag,!isHard(f.dataset.flag));renderVocab()}});
 /* ===== 跨裝置同步（Google Apps Script） ===== */
-const SYNC_URL="__SYNC_URL__";
+const SYNC_URL="https://script.google.com/macros/s/AKfycbwATR-sjJVqxqKw3sgchpyg28Vt90XBa5vKY_XZ1h1dKhaoZJXSwe2OoUhBZK_9RAUkLQ/exec";
 const SYNC_KEY="houde-final-2027";
 const META=PFX+"_meta_v1";
 function loadMeta(){const d={hDel:[]};try{return Object.assign(d,JSON.parse(localStorage.getItem(META)||"{}"))}catch(e){return d}}
