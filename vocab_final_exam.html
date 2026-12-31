@@ -82,6 +82,15 @@ h1{text-align:center;font-size:1.5rem;margin:8px 0 2px}
 .hl table{font-size:.88rem;margin-top:6px}
 .hl .row{justify-content:flex-start;margin-top:8px}
 .ok-t{color:var(--ok);font-weight:700}
+.sans{min-height:3.2em;border:3px dashed #93c5fd;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#f8fafc}
+.sbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.wchip{font-size:1.2rem;padding:8px 12px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700;color:#0f172a}
+.sans .wchip{background:#dbeafe;border-color:#60a5fa}
+.sans .wchip.bad{background:#fee2e2;border-color:#f87171}
+.sans .wchip.good{background:#dcfce7;border-color:#4ade80}
+#xType{width:100%;box-sizing:border-box;font-size:1.15rem;padding:10px;border-radius:12px;border:2px solid #94a3b8;margin:6px 0}
+.srow{flex-basis:100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.85rem;color:#475569;padding-left:6.2em}
+.srow .ss{flex:1}.srow .ss.ok{color:#15803d;font-weight:700}
 .flagon{background:#fee2e2!important;color:#b91c1c!important;font-weight:700}
 .kids{display:flex;gap:10px;margin:0 0 12px}
 .kid{flex:1;border:3px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:10px;font-size:1.15rem;font-weight:800;cursor:pointer}
@@ -121,7 +130,7 @@ h1{text-align:center;font-size:1.5rem;margin:8px 0 2px}
   </div>
   <div class="card" id="hardCard"><h2>🚩 不熟字</h2>
     <div id="hardSum" style="font-weight:700"></div>
-    <div class="opts" style="margin-top:8px"><button class="btn" id="vocabAll" style="background:#ede9fe;color:#5b21b6;font-weight:700">🏷️ 考全部紫色 Vocabulary</button><button class="btn" id="hardTest">📝 測驗不熟字</button><button class="btn" id="hardStudy">📖 學習不熟字</button><button class="btn" id="hardList">📋 看不熟字清單</button></div>
+    <div class="opts" style="margin-top:8px"><button class="btn" id="vocabAll" style="background:#ede9fe;color:#5b21b6;font-weight:700">🏷️ 考全部紫色 Vocabulary</button><button class="btn" id="hardSentTest">🗣 測驗不熟句型</button><button class="btn" id="hardTest">📝 測驗不熟字</button><button class="btn" id="hardStudy">📖 學習不熟字</button><button class="btn" id="hardList">📋 看不熟字清單</button></div>
     <div class="mode-desc">拼錯、跳過或用了提示，會自動標成不熟字；之後在測驗裡<b>連續 2 次一次就拼對</b>才會取消（學習模式和考完馬上的複習不算）。考試中或單字表裡按 🏳／🚩 也可以自己標記或取消。</div>
   </div>
   <h2 style="margin:16px 4px 8px;font-size:1.05rem">🎯 自由練習</h2>
@@ -136,6 +145,7 @@ h1{text-align:center;font-size:1.5rem;margin:8px 0 2px}
     <input id="nameIn" class="nin" placeholder="輸入名字（可不填）" maxlength="20" autocomplete="off"></div>
   <button class="big green" id="studyBtn">📖 學習模式（先學再考）</button>
   <button class="big" id="startBtn">🚀 開始測驗</button>
+  <button class="big green" id="sentBtn">🗣 句型測驗</button>
   <button class="big blue" id="vocabBtn">📚 單字表與熟練度</button>
   <button class="big blue" id="histBtn">📜 歷史紀錄</button>
   <div class="card" id="syncCard"><h2>☁️ 跨裝置同步</h2>
@@ -152,6 +162,7 @@ h1{text-align:center;font-size:1.5rem;margin:8px 0 2px}
     ⑤ 全部考完後，會自動再考一次拼錯的單字。<br>
     ⑥ <b>注意大小寫</b>：<span id="rule6"></span><br>
     ⑨ <b>🏷️ Vocabulary</b> 是課本「Vocabulary」框裡的單字，在各單元裡都有紫色標籤，範圍選「Vocabulary」可以只考這些。<br>
+    ⑪ <b>🗣 句型測驗</b>：看中文，把英文單字<b>照順序排好</b>（「打字」模式要整句打出來），大小寫和標點都要對。每天的計畫裡也有句型。<br>
     ⑩ <b>🚩 不熟字</b>：考錯會自動標記，連續拼對 2 次才取消；可以用「測驗不熟字」集中練習。<br>
     ⑦ 成績會<b>自動存到雲端</b>，換裝置也看得到（見上方「跨裝置同步」）。也可以<b>下載成績單</b>（Excel 可開）。<br>
     ⑧ <b>📖 學習模式</b>：每個單字走三步 —— ①看＋聽 ②看著抄 ③蓋起來默寫。不熟的單字會排在前面，考試和學習的結果都會更新「熟練度」。
@@ -254,6 +265,28 @@ h1{text-align:center;font-size:1.5rem;margin:8px 0 2px}
 </div>
 
 <!-- 結果 -->
+<div id="sent" class="hide">
+  <div class="top">
+    <span class="pill" id="xProg"></span><span class="pill" id="xScore">⭐ 0</span>
+    <span class="sp"></span><button class="btn muteBtn">🔊</button><button class="btn end" id="xEnd">結束</button>
+  </div>
+  <div class="bar" id="xBar"><i></i></div>
+  <div class="card">
+    <div class="q"><span class="qu" id="xUnit"></span><span class="qt">句型</span>
+      <div class="qz" id="xZh" style="font-size:1.35rem;margin:10px 0"></div>
+      <button class="btn" id="xHear">🔊 聽句子</button></div>
+    <div id="xAns" class="sans"></div>
+    <div id="xFb" style="min-height:1.6em;text-align:center;font-weight:700;margin:6px 0"></div>
+    <div id="xBank" class="sbank"></div>
+    <input id="xType" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="把整句英文打出來（注意大小寫和標點）">
+    <div class="row">
+      <button class="btn" id="xUndo">⌫ 退回</button><button class="btn" id="xOk">✅ 對答案</button>
+      <button class="btn" id="xSkip">⏭ 跳過</button><button class="btn" id="xFlag">🏳 標不熟</button>
+    </div>
+    <div class="tiny" id="xTip"></div>
+  </div>
+</div>
+
 <div id="result" class="hide">
   <div class="card res">
     <div class="stars" id="rStars"></div>
@@ -278,6 +311,53 @@ const KIDS={
  sis:{name:"姊姊",icon:"👧",pfx:"vq_spell",sub:"Wonder World 開學複習～Review 1",
    chips:[["0123","全部"],["0","開學複習"],["1","Unit 1"],["2","Unit 2"],["12","Unit 1 + 2"],["3","Review 1"],["V","🏷️ Vocabulary"]],
    rule6:"國家、星期、語言名稱要大寫（Japan、Tuesday、English），the UK／the USA 的 UK、USA 全大寫，I'd like 的 I 也要大寫。",
+   sents:[
+ [0, "I'm going to the post office.", "我要去郵局。"],
+ [0, "How much are the socks?", "這雙襪子多少錢？"],
+ [0, "They're thirty dollars.", "它們三十元。"],
+ [0, "It's my watch.", "這是我的手錶。"],
+ [0, "They're my glasses.", "這是我的眼鏡。"],
+ [0, "Be on time.", "要準時。"],
+ [0, "Do your best.", "盡你最大的努力。"],
+ [0, "Help each other.", "互相幫忙。"],
+ [0, "Keep the classroom clean.", "保持教室整潔。"],
+ [0, "Raise your hand to speak.", "發言前要舉手。"],
+ [1, "Where are you from?", "你來自哪裡？"],
+ [1, "I'm from Taiwan.", "我來自台灣。"],
+ [1, "They are from Japan.", "他們來自日本。"],
+ [1, "Ken is from Japan.", "Ken 來自日本。"],
+ [1, "Where is Ella from?", "Ella 來自哪裡？"],
+ [1, "She is from France.", "她來自法國。"],
+ [1, "Is he from the USA?", "他來自美國嗎？"],
+ [1, "Yes, he is.", "是的，他是。"],
+ [1, "No, he's not.", "不，他不是。"],
+ [1, "He's from the UK.", "他來自英國。"],
+ [1, "Is she from the USA?", "她來自美國嗎？"],
+ [1, "Yes, she is.", "是的，她是。"],
+ [1, "No, she's not.", "不，她不是。"],
+ [1, "She's from the UK.", "她來自英國。"],
+ [1, "Is she from Canada?", "她來自加拿大嗎？"],
+ [1, "Is she from Taiwan?", "她來自台灣嗎？"],
+ [2, "What's wrong?", "怎麼了？"],
+ [2, "I have a headache and a fever.", "我頭痛又發燒。"],
+ [2, "I have a fever.", "我發燒了。"],
+ [2, "Do you have a stomachache?", "你肚子痛嗎？"],
+ [2, "Do you have a fever?", "你發燒了嗎？"],
+ [2, "Yes, I do.", "是的，我有。"],
+ [2, "No, I don't.", "不，我沒有。"],
+ [2, "Does he have a fever?", "他發燒了嗎？"],
+ [2, "Yes, he does.", "是的，他有。"],
+ [2, "No, he doesn't.", "不，他沒有。"],
+ [2, "He has a cough.", "他咳嗽。"],
+ [2, "Does she have a fever?", "她發燒了嗎？"],
+ [2, "Yes, she does.", "是的，她有。"],
+ [2, "No, she doesn't.", "不，她沒有。"],
+ [2, "She has a cough.", "她咳嗽。"],
+ [2, "Does Tim have a cough?", "Tim 咳嗽嗎？"],
+ [2, "Does Kevin have a fever?", "Kevin 發燒了嗎？"],
+ [2, "Kevin has a fever.", "Kevin 發燒了。"],
+ [3, "Aiko is from Japan.", "Aiko 來自日本。"],
+ [3, "She has a sore throat.", "她喉嚨痛。"]],
    words:[
  [0, "black", "黑色", "⬛"],
  [0, "block", "積木", "🧱"],
@@ -453,6 +533,57 @@ const KIDS={
  bro:{name:"哥哥",icon:"👦",pfx:"vq_spell2",sub:"開學複習 + Unit 1 How's the Weather? + Unit 2 Are You Thirsty? + Review 1",
    chips:[["0123","全部"],["0","開學複習"],["1","Unit 1"],["2","Unit 2"],["3","Review 1"],["V","🏷️ Vocabulary"]],
    rule6:"只有 OK 要全部大寫，其他單字都是小寫。",
+   sents:[
+ [0, "Is he a driver?", "他是司機嗎？"],
+ [0, "Yes, he is.", "是的，他是。"],
+ [0, "No, he's not.", "不，他不是。"],
+ [0, "Is she a driver?", "她是司機嗎？"],
+ [0, "Yes, she is.", "是的，她是。"],
+ [0, "Who's he?", "他是誰？"],
+ [0, "He's my brother.", "他是我的哥哥。"],
+ [0, "Is this a dog?", "這是一隻狗嗎？"],
+ [0, "Yes, it is.", "是的，牠是。"],
+ [0, "It's a big dog.", "牠是一隻大狗。"],
+ [0, "What can you do?", "你會做什麼？"],
+ [0, "I can dance.", "我會跳舞。"],
+ [0, "I can read.", "我會閱讀。"],
+ [0, "I can jump high.", "我可以跳得很高。"],
+ [0, "I can draw.", "我會畫畫。"],
+ [1, "How's the weather?", "天氣怎麼樣？"],
+ [1, "It's sunny.", "今天是晴天。"],
+ [1, "It's hot.", "天氣很熱。"],
+ [1, "It's rainy.", "今天下雨。"],
+ [1, "It's cloudy.", "今天是陰天。"],
+ [1, "It's windy.", "今天風很大。"],
+ [1, "How's the weather there?", "那裡的天氣怎麼樣？"],
+ [1, "How's the weather in Tokyo?", "東京的天氣怎麼樣？"],
+ [1, "I have an idea.", "我有一個主意。"],
+ [1, "Let's have fun!", "我們來玩吧！"],
+ [1, "Are you ready?", "你準備好了嗎？"],
+ [1, "Yes, let's go!", "好，我們走吧！"],
+ [1, "Can you sing?", "你會唱歌嗎？"],
+ [1, "No, I can't.", "不，我不會。"],
+ [1, "I can sing.", "我會唱歌。"],
+ [2, "Are you hungry?", "你餓了嗎？"],
+ [2, "Are you thirsty?", "你口渴嗎？"],
+ [2, "Yes, I am.", "是的，我是。"],
+ [2, "No, I'm not.", "不，我不是。"],
+ [2, "Is he tired?", "他累了嗎？"],
+ [2, "No, he isn't.", "不，他沒有。"],
+ [2, "Is she sad?", "她難過嗎？"],
+ [2, "No, she isn't.", "不，她沒有。"],
+ [2, "I'm thirsty.", "我口渴了。"],
+ [2, "I'm tired.", "我累了。"],
+ [2, "Watch out!", "小心！"],
+ [2, "Are you OK?", "你還好嗎？"],
+ [2, "Yes, I'm fine.", "是的，我很好。"],
+ [2, "When I'm happy, I can sing.", "當我開心的時候，我會唱歌。"],
+ [2, "When I'm sad, I can listen to music.", "當我難過的時候，我會聽音樂。"],
+ [2, "He isn't a teacher.", "他不是老師。"],
+ [3, "It's rainy and hot outside.", "外面下雨又很熱。"],
+ [3, "I like rainy days.", "我喜歡下雨天。"],
+ [3, "I like books.", "我喜歡書。"],
+ [3, "Who am I?", "我是誰？"]],
    words:[
  [0, "cat", "貓", "🐱"],
  [0, "dog", "狗", "🐶"],
@@ -581,7 +712,7 @@ const isLetter=c=>/[A-Za-z]/.test(c);
 const touch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
 let selUnit="0123",selMode=touch?"tiles":"type",mute=false;
 const pool=()=>selUnit==="V"?WORDS.filter(w=>w.tag==="V"):WORDS.filter(w=>selUnit.includes(String(w.u)));
-function show(id){["menu","game","result","hist","study","vocab"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+function show(id){["menu","game","result","hist","study","vocab","sent"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
 
 /* ===== 聲音 ===== */
 let AC=null;
@@ -624,7 +755,7 @@ let studyFilter="all";
 $("studyOpts").onclick=e=>{const b=e.target.closest("[data-sf]");if(b){studyFilter=b.dataset.sf;$("studyNote").textContent="";renderMenu()}};
 const UNIT_LABEL=Object.assign({"0":"開學複習","1":"Unit 1","2":"Unit 2","3":"Review 1"},Object.fromEntries(KD.chips.map(([a,b])=>[a,b.replace("🏷️ ","")])));const UL=u=>UNIT_LABEL[u]||("Unit "+u);
 $("startBtn").onclick=()=>start(pool());
-$("againBtn").onclick=()=>lastArgs?start(...lastArgs):start(pool());
+$("againBtn").onclick=()=>lastSentArgs?startSent(...lastSentArgs):lastArgs?start(...lastArgs):start(pool());
 $("missBtn").onclick=()=>start([...lastMissed.values()],"錯題練習");
 $("homeBtn").onclick=()=>{show("menu");renderMenu()};
 
@@ -633,7 +764,7 @@ let G=null,lastMissed=new Map();
 let lastArgs=null;
 function start(words,label,planKey){
   if(!words.length){show("menu");renderMenu();return}
-  lastArgs=[words,label,planKey];
+  lastArgs=[words,label,planKey];lastSentArgs=null;
   if(G){clearInterval(G.timer)}
   G={queue:shuffle(words).map(w=>({w,retry:false})),qi:0,score:0,combo:0,maxCombo:0,
      firstTry:0,done:0,total:words.length,missed:new Map(),results:[],log:[],scope:label||UNIT_LABEL[selUnit],
@@ -1211,7 +1342,8 @@ function planDays(){
   const order=[0,1,2,3].flatMap(u=>WORDS.filter(w=>w.u===u));
   const chunk=(a,n)=>Array.from({length:n},(_,i)=>a.slice(Math.round(i*a.length/n),Math.round((i+1)*a.length/n)));
   const r1=days.slice(0,R1_DAYS),r2=days.slice(R1_DAYS),c1=chunk(order,r1.length),c2=chunk(order,r2.length);
-  return [...r1.map((k,i)=>({key:k,round:1,words:c1[i]})),...r2.map((k,i)=>({key:k,round:2,words:c2[i]}))];
+  const so=[0,1,2,3].flatMap(u=>SENTS.filter(x=>x.u===u)),s1=chunk(so,r1.length),s2=chunk(so,r2.length);
+  return [...r1.map((k,i)=>({key:k,round:1,words:c1[i],sents:s1[i]})),...r2.map((k,i)=>({key:k,round:2,words:c2[i],sents:s2[i]}))];
 }
 function recPlan(x){
   const P=loadPlan(),old=P[x.planKey];
@@ -1230,13 +1362,14 @@ function renderPlan(){
   $("planHead").innerHTML=`<div class="cd">${left>0?`距離期末考（1/7）還有 <b>${left}</b> 天`:left===0?"<b>今天期末考，加油！</b>":left===-1?"<b>今天第二天期末考，加油！</b>":"期末考結束了，辛苦了！"}</div>
     <div class="tiny" style="text-align:left">第 1 輪：${dn(1)}/${n1} 天（${tested(1)}/${WORDS.length} 字）</div><div class="pbar"><i style="width:${tested(1)/WORDS.length*100}%"></i></div>
     <div class="tiny" style="text-align:left">第 2 輪：${dn(2)}/${n2} 天（${tested(2)}/${WORDS.length} 字）</div><div class="pbar"><i style="width:${tested(2)/WORDS.length*100}%;background:#8b5cf6"></i></div>
+    ${SENTS.length?`<div class="tiny" style="text-align:left">🗣 句型：第 1 輪 ${days.filter(d=>d.round===1&&P["S:"+d.key]&&P["S:"+d.key].done).length}/${n1} 天，第 2 輪 ${days.filter(d=>d.round===2&&P["S:"+d.key]&&P["S:"+d.key].done).length}/${n2} 天（共 ${SENTS.length} 句）</div>`:""}
     ${late?`<div class="tiny" style="text-align:left;color:#c2410c;font-weight:700">⚠️ 有 ${late} 天還沒補考，點橘色的日期補考</div>`:""}`;
   const row=d=>{
     const r=P[d.key],isT=d.key===today,past=d.key<today;
     const st=r&&r.done?`✅ 完成・一次拼對 ${r.firstTry}/${r.total}${r.tries>1?`（考了 ${r.tries} 次）`:""}`:r?`⏸ 考到 ${r.attempted}/${r.total}，再考一次`:past?"⚠️ 還沒考，要補考":isT?"👉 今天要考":"還沒到";
     const hard=d.words.filter(w=>isHard(w.en,m)).length;
     const cls=["day",r&&r.done?"done":"",isT?"today":"",past&&!(r&&r.done)?"late":""].join(" ");
-    return `<details class="${cls}"${isT?" open":""}><summary><span class="dd">${dLabel(d.key)}${isT?" 今天":""}</span><span class="rd r${d.round}">第${d.round}輪</span><span>${d.words.length} 字${hard?`・🚩${hard}`:""}</span><span class="st">${st}</span><button class="btn go" data-pday="${d.key}">${r&&r.done?"再考":"開始"}</button></summary>
+    return `<details class="${cls}"${isT?" open":""}><summary><span class="dd">${dLabel(d.key)}${isT?" 今天":""}</span><span class="rd r${d.round}">第${d.round}輪</span><span>${d.words.length} 字${hard?`・🚩${hard}`:""}</span><span class="st">${st}</span><button class="btn go" data-pday="${d.key}">${r&&r.done?"再考":"開始"}</button>${d.sents.length?(()=>{const q=P["S:"+d.key];return `<div class="srow">🗣 句型 ${d.sents.length} 句：<span class="ss ${q&&q.done?"ok":""}">${q&&q.done?`✅ 一次排對 ${q.firstTry}/${q.total}`:q?`⏸ 做到 ${q.attempted}/${q.total}`:"還沒考"}</span><button class="btn" data-psent="${d.key}">${q&&q.done?"再考句型":"考句型"}</button></div>`})():""}</summary>
       <div class="dw">${d.words.map(w=>`<span class="${isHard(w.en,m)?"h":""} ${w.tag==="V"?"v":""}">${isHard(w.en,m)?"🚩":""}${esc(w.en)}</span>`).join("")}</div>
       <div class="row" style="justify-content:flex-start;margin:0 0 10px"><button class="btn" data-pstudy="${d.key}">📖 先學這天的單字</button>${d.words.some(w=>w.tag==="V")?`<button class="btn" data-pvocab="${d.key}" style="background:#ede9fe;color:#5b21b6;font-weight:700">🏷️ 只考紫色 Vocabulary（${d.words.filter(w=>w.tag==="V").length}）</button>`:""}${r&&r.wrong&&r.wrong.length?`<button class="btn" data-pwrong="${d.key}">📝 考這天拼錯的（${r.wrong.length}）</button>`:""}</div></details>`;
   };
@@ -1245,9 +1378,10 @@ function renderPlan(){
   $("planList").innerHTML=days.map(row).join("")+EXAMS.map(exRow).join("");
 }
 function renderHard(){
-  const h=hardWords();
-  $("hardSum").textContent=h.length?`目前有 ${h.length} 個不熟字`:"🎉 目前沒有不熟字";
+  const h=hardWords(),hs=hardSents();
+  $("hardSum").textContent=(h.length?`目前有 ${h.length} 個不熟字`:"🎉 目前沒有不熟字")+(hs.length?`、${hs.length} 句不熟句型`:"");
   ["hardTest","hardStudy"].forEach(id=>$(id).disabled=!h.length);
+  $("hardSentTest").classList.toggle("hide",!hs.length);
 }
 const dayOf=k=>planDays().find(d=>d.key===k);
 $("planList").addEventListener("click",e=>{
@@ -1255,6 +1389,7 @@ $("planList").addEventListener("click",e=>{
   e.preventDefault();e.stopPropagation();
   if(b.dataset.pday){const d=dayOf(b.dataset.pday);start(d.words,`${dLabel(d.key)} 第${d.round}輪`,d.key)}
   else if(b.dataset.pstudy){const d=dayOf(b.dataset.pstudy);startStudy(d.words,`${dLabel(d.key)} 第${d.round}輪`,true)}
+  else if(b.dataset.psent){const d=dayOf(b.dataset.psent);startSent(d.sents,`${dLabel(d.key)} 第${d.round}輪 句型`,d.key)}
   else if(b.dataset.pvocab){const d=dayOf(b.dataset.pvocab);start(d.words.filter(w=>w.tag==="V"),`${dLabel(d.key)} Vocabulary`)}
   else if(b.dataset.pwrong){const r=loadPlan()[b.dataset.pwrong];start(WORDS.filter(w=>r.wrong.includes(w.en)),`${dLabel(b.dataset.pwrong)} 拼錯的`)}
   else if(b.dataset.phard){const h=hardWords();if(h.length)start(h,"不熟字測驗");else{b.textContent="🎉 沒有不熟字"}}
@@ -1264,6 +1399,107 @@ $("vocabAll").onclick=()=>start(WORDS.filter(w=>w.tag==="V"),"全部 Vocabulary"
 $("hardTest").onclick=()=>start(hardWords(),"不熟字測驗");
 $("hardStudy").onclick=()=>startStudy(hardWords(),"不熟字",true);
 $("hardList").onclick=()=>{vHardOnly=true;renderVocab();show("vocab")};
+
+/* ===== 句型測驗 ===== */
+const SENTS=(KD.sents||[]).map(([u,en,zh])=>({u,en,zh,k:"S:"+en}));
+let SG=null,lastSentArgs=null;
+const hardSents=()=>{const m=loadMast();return SENTS.filter(x=>isHard(x.k,m))};
+const sentPool=()=>selUnit==="V"?SENTS:SENTS.filter(x=>selUnit.includes(String(x.u)));
+const normS=t=>t.replace(/[’‘]/g,"'").replace(/[“”]/g,'"').trim().replace(/\s+/g," ");
+function startSent(list,label,planKey){
+  if(!list.length)return;
+  lastSentArgs=[list,label,planKey];
+  SG={queue:shuffle(list).map(x=>({x,retry:false})),qi:0,total:list.length,done:0,firstTry:0,score:0,log:[],scope:label,planKey:planKey||null,t0:performance.now(),missed:new Map(),busy:false};
+  show("sent");$("xType").classList.toggle("hide",selMode!=="type");$("xBank").classList.toggle("hide",selMode==="type");$("xUndo").classList.toggle("hide",selMode==="type");
+  $("xTip").textContent=selMode==="type"?"看中文，把整句英文打出來，按「對答案」或 Enter。":"看中文，點下面的單字，照順序排成正確的句子。點上面排好的字可以拿回來。";
+  sentNext();
+}
+function sentNext(){
+  if(SG.qi>=SG.queue.length)return sentFinish();
+  const it=SG.queue[SG.qi];SG.cur=it;SG.tries=0;SG.busy=false;
+  const ws=normS(it.x.en).split(" ");SG.words=ws;
+  let b=ws.map((w,i)=>({w,i}));if(ws.length>1){for(let k=0;k<6;k++){b=shuffle(b);if(b.map(o=>o.w).join(" ")!==ws.join(" "))break}}
+  SG.bank=b;SG.placed=[];
+  $("xUnit").textContent=UL(it.x.u);$("xUnit").className="qu u"+it.x.u;
+  $("xZh").textContent=it.x.zh;$("xFb").textContent=it.retry?"🔁 再練一次":"";$("xFb").style.color="#2563eb";
+  $("xProg").textContent=`${Math.min(SG.done+1,SG.total)}/${SG.total}`;$("xScore").textContent="⭐ "+SG.score;
+  $("xBar").firstElementChild.style.width=(SG.done/SG.total*100)+"%";
+  $("xType").value="";updSFlag();sentRender();
+  setTimeout(()=>speak(it.x.en),300);
+  if(selMode==="type")setTimeout(()=>$("xType").focus(),50);
+}
+function sentRender(cls){
+  $("xAns").innerHTML=SG.placed.map((o,j)=>`<button class="wchip ${cls&&cls[j]||""}" data-pj="${j}">${esc(o.w)}</button>`).join("")||'<span class="tiny">（點下面的單字排在這裡）</span>';
+  $("xBank").innerHTML=SG.bank.map((o,j)=>`<button class="wchip" data-bj="${j}">${esc(o.w)}</button>`).join("");
+}
+function updSFlag(){const b=$("xFlag");if(!SG||!SG.cur)return;const h=isHard(SG.cur.x.k);b.textContent=h?"🚩 不熟":"🏳 標不熟";b.classList.toggle("flagon",h)}
+$("xFlag").onclick=()=>{if(!SG||!SG.cur)return;setHard(SG.cur.x.k,!isHard(SG.cur.x.k));updSFlag()};
+$("xHear").onclick=()=>SG&&SG.cur&&speak(SG.cur.x.en,.75);
+$("xBank").onclick=e=>{const b=e.target.closest("[data-bj]");if(!b||!SG||SG.busy)return;const o=SG.bank.splice(+b.dataset.bj,1)[0];SG.placed.push(o);sndKey();sentRender();if(!SG.bank.length)sentCheck()};
+$("xAns").onclick=e=>{const b=e.target.closest("[data-pj]");if(!b||!SG||SG.busy)return;const o=SG.placed.splice(+b.dataset.pj,1)[0];SG.bank.push(o);sentRender()};
+$("xUndo").onclick=()=>{if(!SG||SG.busy||!SG.placed.length)return;SG.bank.push(SG.placed.pop());sentRender()};
+$("xOk").onclick=()=>sentCheck();
+$("xType").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sentCheck()}});
+$("xSkip").onclick=()=>{if(!SG||SG.busy)return;sentResolve(false,"(跳過)",true)};
+$("xEnd").onclick=()=>{if(SG)sentFinish()};
+function sentCheck(){
+  if(!SG||SG.busy)return;
+  const ans=SG.words;
+  const got=selMode==="type"?normS($("xType").value).split(" "):SG.placed.map(o=>o.w);
+  if(selMode!=="type"&&SG.bank.length){$("xFb").textContent="還有單字沒排上去喔";$("xFb").style.color="#c2410c";return}
+  if(selMode==="type"&&!normS($("xType").value)){return}
+  if(got.join(" ")===ans.join(" ")){
+    if(selMode!=="type")sentRender(SG.placed.map(()=>"good"));
+    return sentResolve(SG.tries===0,got.join(" "),false,true);
+  }
+  SG.tries++;sndBad();
+  let k=0;while(k<ans.length&&got[k]===ans[k])k++;
+  if(SG.tries>=3){
+    if(selMode!=="type")sentRender(SG.placed.map((o,j)=>j<k?"good":"bad"));
+    return sentResolve(false,got.join(" "),true);
+  }
+  const caseOnly=got.join(" ").toLowerCase()===ans.join(" ").toLowerCase();
+  $("xFb").style.color="#dc2626";
+  $("xFb").textContent=caseOnly?`❗ 大小寫不對（第 ${k+1} 個字），再試試（還有 ${3-SG.tries} 次）`:`❌ 第 ${k+1} 個字開始不對，再試試（還有 ${3-SG.tries} 次）`;
+  if(selMode!=="type"){SG.bank=SG.bank.concat(SG.placed.splice(k));sentRender()}
+}
+function sentResolve(ok,typed,showAns,solved){
+  SG.busy=true;const it=SG.cur,x=it.x;
+  if(!it.retry){SG.done++;if(ok){SG.firstTry++;SG.score+=10}else SG.score+=SG.tries<3&&!showAns?4:0}
+  SG.log.push({en:x.en,zh:x.zh,u:x.u,ok,retry:it.retry,hint:false,skip:typed==="(跳過)",caseOnly:false,typed});
+  recMast(x.k,ok,it.retry);updSFlag();
+  if(!ok){SG.missed.set(x.k,x);if(!it.retry)SG.queue.push({x,retry:true})}
+  if(ok||solved){sndOk();$("xFb").style.color="#15803d";$("xFb").textContent=ok?"🎉 一次就對！":"⭕ 排對了！等一下會再練一次"}
+  else{$("xFb").style.color="#b91c1c";$("xFb").innerHTML=`正確答案：<b>${esc(x.en)}</b>`;speak(x.en,.8)}
+  $("xScore").textContent="⭐ "+SG.score;
+  SG.qi++;setTimeout(sentNext,ok||solved?1300:3200);
+}
+function sentFinish(){
+  const x=SG;SG=null;
+  const used=(performance.now()-x.t0)/1000,pct=x.total?Math.round(x.firstTry/x.total*100):0;
+  show("result");
+  $("rStars").textContent=pct>=90?"🌟🌟🌟":pct>=70?"🌟🌟☆":pct>=40?"🌟☆☆":"☆☆☆";
+  $("rScore").textContent="⭐ "+x.score;
+  $("rStats").innerHTML=`<b>句型測驗</b>　（${esc(x.scope)}）<br>用時 ${fmtDur(used)}　・　做了 ${x.done}/${x.total} 句<br>一次就排對：<b>${x.firstTry}</b> / ${x.total}（${pct}%）`;
+  const untested=x.queue.filter(q=>!q.retry).map(q=>q.x).filter(s=>!x.log.some(l=>l.en===s.en));
+  const rows=[...x.missed.values()].map(s=>`<tr><td><b>${esc(s.en)}</b></td><td>${esc(s.zh)}</td><td>❌</td></tr>`).concat(untested.map(s=>`<tr><td><b>${esc(s.en)}</b></td><td>${esc(s.zh)}</td><td>⏳未做</td></tr>`));
+  $("rMiss").innerHTML=rows.length?`<b>需要再練習的句型（${rows.length}）</b><table>${rows.join("")}</table>`:"<b>🎊 所有句型都排對了！</b>";
+  $("missBtn").classList.add("hide");$("studyMissBtn").classList.add("hide");
+  lastRec={id:Date.now(),date:new Date().toISOString(),name:$("nameIn").value.trim(),scope:"句型｜"+x.scope,mode:selMode==="type"?"type":"order",
+    total:x.total,done:x.done,firstTry:x.firstTry,score:x.score,maxCombo:0,seconds:Math.round(used),title:"句型測驗",log:x.log,untested:untested.map(s=>({en:s.en,zh:s.zh,u:s.u}))};
+  if(x.log.length){const h=loadHist();h.push(lastRec);$("saveNote").textContent=saveHist(h)?"✅ 成績已自動儲存，也會同步到雲端。":"⚠️ 這個瀏覽器無法儲存。"}else $("saveNote").textContent="（還沒作答，沒有成績可存）";
+  $("dlBtn").disabled=!x.log.length;$("copyBtn").disabled=!x.log.length;
+  if(x.planKey&&x.log.length){
+    const P=loadPlan(),key="S:"+x.planKey,old=P[key];
+    const rec={t:Date.now(),done:x.done>=x.total,attempted:x.done,total:x.total,firstTry:x.firstTry,wrong:[...x.missed.values()].map(s=>s.en),tries:((old&&old.tries)||0)+1};
+    if(old&&old.done&&!rec.done){old.tries=rec.tries;P[key]=old}else P[key]=rec;
+    savePlan(P);
+    $("saveNote").textContent+=rec.done?`　📅 ${dLabel(x.planKey)} 的句型完成了！`:`　📅 ${dLabel(x.planKey)} 的句型還沒做完（${rec.attempted}/${rec.total}）。`;
+  }
+  if(pct>=70)sndWin();
+}
+$("sentBtn").onclick=()=>startSent(sentPool(),UNIT_LABEL[selUnit]+" 句型");
+$("hardSentTest").onclick=()=>startSent(hardSents(),"不熟句型");
 /* 孩子切換 */
 $("kidOpts").innerHTML=Object.entries(KIDS).map(([k,v])=>`<button class="kid ${k===KID?"sel":""}" data-kid="${k}">${v.icon} ${v.name}</button>`).join("");
 $("kidOpts").onclick=e=>{const b=e.target.closest("[data-kid]");if(!b||b.dataset.kid===KID)return;try{localStorage.setItem("vq_exam_kid",b.dataset.kid)}catch(err){}location.reload()};
