@@ -121,7 +121,7 @@ h1{text-align:center;font-size:1.5rem;margin:8px 0 2px}
   </div>
   <div class="card" id="hardCard"><h2>🚩 不熟字</h2>
     <div id="hardSum" style="font-weight:700"></div>
-    <div class="opts" style="margin-top:8px"><button class="btn" id="hardTest">📝 測驗不熟字</button><button class="btn" id="hardStudy">📖 學習不熟字</button><button class="btn" id="hardList">📋 看不熟字清單</button></div>
+    <div class="opts" style="margin-top:8px"><button class="btn" id="vocabAll" style="background:#ede9fe;color:#5b21b6;font-weight:700">🏷️ 考全部紫色 Vocabulary</button><button class="btn" id="hardTest">📝 測驗不熟字</button><button class="btn" id="hardStudy">📖 學習不熟字</button><button class="btn" id="hardList">📋 看不熟字清單</button></div>
     <div class="mode-desc">拼錯、跳過或用了提示，會自動標成不熟字；之後在測驗裡<b>連續 2 次一次就拼對</b>才會取消（學習模式和考完馬上的複習不算）。考試中或單字表裡按 🏳／🚩 也可以自己標記或取消。</div>
   </div>
   <h2 style="margin:16px 4px 8px;font-size:1.05rem">🎯 自由練習</h2>
@@ -1238,7 +1238,7 @@ function renderPlan(){
     const cls=["day",r&&r.done?"done":"",isT?"today":"",past&&!(r&&r.done)?"late":""].join(" ");
     return `<details class="${cls}"${isT?" open":""}><summary><span class="dd">${dLabel(d.key)}${isT?" 今天":""}</span><span class="rd r${d.round}">第${d.round}輪</span><span>${d.words.length} 字${hard?`・🚩${hard}`:""}</span><span class="st">${st}</span><button class="btn go" data-pday="${d.key}">${r&&r.done?"再考":"開始"}</button></summary>
       <div class="dw">${d.words.map(w=>`<span class="${isHard(w.en,m)?"h":""} ${w.tag==="V"?"v":""}">${isHard(w.en,m)?"🚩":""}${esc(w.en)}</span>`).join("")}</div>
-      <div class="row" style="justify-content:flex-start;margin:0 0 10px"><button class="btn" data-pstudy="${d.key}">📖 先學這天的單字</button>${r&&r.wrong&&r.wrong.length?`<button class="btn" data-pwrong="${d.key}">📝 考這天拼錯的（${r.wrong.length}）</button>`:""}</div></details>`;
+      <div class="row" style="justify-content:flex-start;margin:0 0 10px"><button class="btn" data-pstudy="${d.key}">📖 先學這天的單字</button>${d.words.some(w=>w.tag==="V")?`<button class="btn" data-pvocab="${d.key}" style="background:#ede9fe;color:#5b21b6;font-weight:700">🏷️ 只考紫色 Vocabulary（${d.words.filter(w=>w.tag==="V").length}）</button>`:""}${r&&r.wrong&&r.wrong.length?`<button class="btn" data-pwrong="${d.key}">📝 考這天拼錯的（${r.wrong.length}）</button>`:""}</div></details>`;
   };
   const exRow=k=>`<details class="day exam${k===today?" today":""}"${k===today?" open":""}><summary><span class="dd">${dLabel(k)}</span><span class="rd ex">期末考</span><span class="st">🏁 厚德期末考</span><button class="btn go" data-phard="1">考前測不熟字</button></summary>
     <div class="row" style="justify-content:flex-start;margin:0 0 10px"><button class="btn" data-pall="1">📝 全部單字再考一次（${WORDS.length}）</button></div></details>`;
@@ -1255,10 +1255,12 @@ $("planList").addEventListener("click",e=>{
   e.preventDefault();e.stopPropagation();
   if(b.dataset.pday){const d=dayOf(b.dataset.pday);start(d.words,`${dLabel(d.key)} 第${d.round}輪`,d.key)}
   else if(b.dataset.pstudy){const d=dayOf(b.dataset.pstudy);startStudy(d.words,`${dLabel(d.key)} 第${d.round}輪`,true)}
+  else if(b.dataset.pvocab){const d=dayOf(b.dataset.pvocab);start(d.words.filter(w=>w.tag==="V"),`${dLabel(d.key)} Vocabulary`)}
   else if(b.dataset.pwrong){const r=loadPlan()[b.dataset.pwrong];start(WORDS.filter(w=>r.wrong.includes(w.en)),`${dLabel(b.dataset.pwrong)} 拼錯的`)}
   else if(b.dataset.phard){const h=hardWords();if(h.length)start(h,"不熟字測驗");else{b.textContent="🎉 沒有不熟字"}}
   else if(b.dataset.pall)start(WORDS,"期末總複習");
 });
+$("vocabAll").onclick=()=>start(WORDS.filter(w=>w.tag==="V"),"全部 Vocabulary");
 $("hardTest").onclick=()=>start(hardWords(),"不熟字測驗");
 $("hardStudy").onclick=()=>startStudy(hardWords(),"不熟字",true);
 $("hardList").onclick=()=>{vHardOnly=true;renderVocab();show("vocab")};
