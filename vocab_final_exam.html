@@ -131,7 +131,7 @@ h1{text-align:center;font-size:1.5rem;margin:8px 0 2px}
   <div class="card" id="hardCard"><h2>🚩 不熟字</h2>
     <div id="hardSum" style="font-weight:700"></div>
     <div class="opts" style="margin-top:8px"><button class="btn" id="vocabAll" style="background:#ede9fe;color:#5b21b6;font-weight:700">🏷️ 考全部紫色 Vocabulary</button><button class="btn" id="hardSentTest">🗣 測驗不熟句型</button><button class="btn" id="hardTest">📝 測驗不熟字</button><button class="btn" id="hardStudy">📖 學習不熟字</button><button class="btn" id="hardList">📋 看不熟字清單</button></div>
-    <div class="mode-desc">拼錯、跳過或用了提示，會自動標成不熟字；之後在測驗裡<b>連續 2 次一次就拼對</b>才會取消（學習模式和考完馬上的複習不算）。考試中或單字表裡按 🏳／🚩 也可以自己標記或取消。</div>
+    <div class="mode-desc">拼錯或跳過，會自動標成不熟字；之後在測驗裡<b>連續 2 次一次就拼對</b>才會取消（學習模式和考完馬上的複習不算）。考試中或單字表裡按 🏳／🚩 也可以自己標記或取消。</div>
   </div>
   <h2 style="margin:16px 4px 8px;font-size:1.05rem">🎯 自由練習</h2>
   <div class="card"><h2>範圍</h2><div class="opts" id="unitOpts"></div>
@@ -158,7 +158,7 @@ h1{text-align:center;font-size:1.5rem;margin:8px 0 2px}
     ① 看中文和圖案，拼出英文單字。會自動唸一次，可再按 🔊 重聽。<br>
     ② <b>不限時間</b>，想多久都可以；上方只會幫你計時，看自己花了多久。<br>
     ③ 連續答對有 <b>🔥 連擊</b> 加分。<br>
-    ④ 💡 提示<b>整場只有 1 次</b>，會補一個字母（扣 5 分、連擊中斷），想清楚再用。<br>
+    ④ 沒有提示，不會的字按「不會，跳過」，考完會再練一次。<br>
     ⑤ 全部考完後，會自動再考一次拼錯的單字。<br>
     ⑥ <b>注意大小寫</b>：<span id="rule6"></span><br>
     ⑨ <b>🏷️ Vocabulary</b> 是課本「Vocabulary」框裡的單字，在各單元裡都有紫色標籤，範圍選「Vocabulary」可以只考這些。<br>
@@ -194,7 +194,7 @@ h1{text-align:center;font-size:1.5rem;margin:8px 0 2px}
     <div id="tiles"></div>
     <input id="typeIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">
     <div class="row">
-      <button class="btn" id="hintBtn">💡 提示（剩 1 次）</button>
+      <button class="btn hide" id="hintBtn">💡 提示（剩 1 次）</button>
       <button class="btn" id="backBtn">⌫ 退格</button>
       <button class="btn" id="skipBtn">⏭ 不會，跳過</button>
       <button class="btn" id="flagBtn">🏳 標記不熟</button>
@@ -865,7 +865,7 @@ document.addEventListener("keydown",e=>{
   if(!G||G.state!=="play"||$("game").classList.contains("hide"))return;
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==="Backspace"){e.preventDefault();backspace();return}
-  if(e.key==="Tab"){e.preventDefault();useHint();return}
+  if(e.key==="Tab"){e.preventDefault();return}
   if(selMode==="type"&&/^[a-zA-Z]$/.test(e.key)){e.preventDefault();putLetter(e.key,false)}
   else if(selMode==="tiles"&&/^[a-zA-Z]$/.test(e.key)){
     // 電腦鍵盤也能玩字母方塊模式
@@ -891,7 +891,7 @@ function updHintBtn(){
   b.textContent=G.hintsLeft>0?`💡 提示（剩 ${G.hintsLeft} 次）`:"💡 提示已用完";
   b.disabled=G.hintsLeft<=0||G.state!=="play";
 }
-function useHint(){
+function useHint(){return;
   if(!G||G.state!=="play"||G.hintsLeft<=0)return;
   // 先清掉打錯的字母，再補上下一個正確字母
   let idx=-1;
@@ -980,7 +980,7 @@ function finish(title){
   $("rStats").innerHTML=[
     `<b>${title}</b>　（${x.scope}）`,
     `用時 ${fmtDur(used)}　・　考了 ${attempted}/${x.total} 個單字`,
-    `一次就拼對（沒用提示）：<b>${firstTry}</b> / ${x.total}（${pct}%）`,
+    `一次就拼對：<b>${firstTry}</b> / ${x.total}（${pct}%）`,
     `最高連擊：🔥 ${x.maxCombo}`,
     newRec?"🎉 新的最高分紀錄！":(best?`最高分紀錄：${best}`:"")
   ].filter(Boolean).join("<br>");
